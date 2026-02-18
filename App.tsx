@@ -6,6 +6,8 @@ import CustomerPreview from './components/CustomerPreview';
 import AddCustomerModal from './components/AddCustomerModal';
 import OrganizationView from './components/OrganizationView';
 import BulkEditModal from './components/BulkEditModal';
+import ConfirmationModal from './components/ConfirmationModal';
+import SendSMSModal from './components/SendSMSModal';
 import { Customer, ColumnId, AVAILABLE_COLUMNS } from './types';
 import { useCustomers } from './hooks/useCustomers';
 import { deleteCustomersAction, bulkUpdateCustomersAction } from './actions/customer';
@@ -18,6 +20,7 @@ const App: React.FC = () => {
     sortField, 
     sortOrder, 
     updateFilter, 
+    resetFilters,
     handleSort, 
     addCustomer,
     uniqueOrganizations,
@@ -41,6 +44,21 @@ const App: React.FC = () => {
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isBulkEditModalOpen, setIsBulkEditModalOpen] = useState(false);
+  const [isSMSModalOpen, setIsSMSModalOpen] = useState(false);
+  const [customerToSMS, setCustomerToSMS] = useState<Customer | null>(null);
+  
+  // Deletion Modal State
+  const [deletionConfig, setDeletionConfig] = useState<{
+    isOpen: boolean;
+    ids: string[];
+    title: string;
+    message: string;
+  }>({
+    isOpen: false,
+    ids: [],
+    title: '',
+    message: ''
+  });
 
   const handleSelectCustomer = (customer: Customer) => {
     setSelectedCustomer(customer);
@@ -100,13 +118,31 @@ const App: React.FC = () => {
     }
   };
 
-  const handleBulkDelete = async () => {
+  const handleBulkDelete = () => {
     if (selectedIds.size === 0) return;
-    if (confirm(`Are you sure you want to delete ${selectedIds.size} customers?`)) {
-      await deleteCustomersAction(Array.from(selectedIds));
-      setSelectedIds(new Set());
-      window.location.reload(); 
-    }
+    setDeletionConfig({
+      isOpen: true,
+      ids: Array.from(selectedIds),
+      title: 'Delete Selected Customers',
+      message: `Are you sure you want to delete ${selectedIds.size} customers? This action cannot be undone and will permanently remove all associated data.`
+    });
+  };
+
+  const handleDeleteOne = (id: string) => {
+    const customerName = customers.find(c => c.id === id)?.name || 'this customer';
+    setDeletionConfig({
+      isOpen: true,
+      ids: [id],
+      title: 'Delete Customer',
+      message: `Are you sure you want to delete ${customerName}? This action cannot be undone.`
+    });
+  };
+
+  const executeDelete = async () => {
+    if (deletionConfig.ids.length === 0) return;
+    await deleteCustomersAction(deletionConfig.ids);
+    setSelectedIds(new Set());
+    window.location.reload(); 
   };
 
   const handleBulkEditSubmit = async (updates: Partial<Customer>) => {
@@ -117,16 +153,22 @@ const App: React.FC = () => {
     window.location.reload();
   };
 
-  const handleDeleteOne = async (id: string) => {
-    if (confirm(`Are you sure you want to delete this customer?`)) {
-      await deleteCustomersAction([id]);
-      window.location.reload();
-    }
-  };
-
   const handleAddCustomerSubmit = (newCustomerData: Partial<Customer>) => {
     addCustomer(newCustomerData);
     setIsAddModalOpen(false);
+  };
+
+  const handleOpenSMSModal = (customer: Customer) => {
+    setCustomerToSMS(customer);
+    setIsSMSModalOpen(true);
+  };
+
+  const handleSendSMS = (customerId: string, message: string) => {
+    const customer = customers.find(c => c.id === customerId);
+    console.log(`Sending SMS to ${customer?.name} (${customer?.phone}): ${message}`);
+    alert(`SMS sent to ${customer?.name}!`);
+    setIsSMSModalOpen(false);
+    setCustomerToSMS(null);
   };
 
   const currentPreviewIndex = selectedCustomer 
@@ -172,6 +214,8 @@ const App: React.FC = () => {
             onSelectAll={handleSelectAll}
             visibleColumns={visibleColumns}
             onDeleteOne={handleDeleteOne}
+            onClearFilters={resetFilters}
+            onSendSMS={handleOpenSMSModal}
           />
         ) : (
           <OrganizationView />
@@ -201,6 +245,25 @@ const App: React.FC = () => {
           onSave={handleBulkEditSubmit}
           selectedCount={selectedIds.size}
           organizations={uniqueOrganizations}
+        />
+
+        <ConfirmationModal 
+          isOpen={deletionConfig.isOpen}
+          onClose={() => setDeletionConfig(prev => ({ ...prev, isOpen: false }))}
+          onConfirm={executeDelete}
+          title={deletionConfig.title}
+          message={deletionConfig.message}
+          confirmLabel="Delete Permanently"
+        />
+
+        <SendSMSModal
+          isOpen={isSMSModalOpen}
+          onClose={() => {
+            setIsSMSModalOpen(false);
+            setCustomerToSMS(null);
+          }}
+          customer={customerToSMS}
+          onSend={handleSendSMS}
         />
       </div>
     </div>

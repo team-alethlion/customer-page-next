@@ -29,6 +29,15 @@ export const useCustomers = () => {
     setFilters((prev) => ({ ...prev, [key]: value }));
   }, []);
 
+  const resetFilters = useCallback(() => {
+    setFilters({
+      search: '',
+      organization: '',
+      source: '',
+      tag: '',
+    });
+  }, []);
+
   const handleSort = useCallback((field: SortField) => {
     if (sortField === field) {
       setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
@@ -51,6 +60,7 @@ export const useCustomers = () => {
     sortField,
     sortOrder,
     updateFilter,
+    resetFilters,
     handleSort,
     addCustomer,
     uniqueOrganizations: metadata.organizations,
