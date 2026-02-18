@@ -18,7 +18,7 @@ export interface Activity {
 
 export interface Organization {
   name: string;
-  logo: string; // URL or icon name
+  logo: string;
 }
 
 export interface Customer {
@@ -30,7 +30,7 @@ export interface Customer {
   phone: string;
   dateCreated: string;
   organization: Organization;
-  tags: string[]; // e.g., "Slow response", "Fast response"
+  tags: string[];
   latestUpdate: string;
   source: string;
   location: string;
@@ -47,3 +47,10 @@ export interface Customer {
 
 export type SortField = 'name' | 'email' | 'dateCreated' | 'organization';
 export type SortOrder = 'asc' | 'desc';
+
+export interface FilterState {
+  search: string;
+  organization: string;
+  source: string;
+  tag: string;
+}

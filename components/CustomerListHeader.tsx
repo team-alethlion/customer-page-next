@@ -1,20 +1,41 @@
 import React from 'react';
-import { Search, SlidersHorizontal, Settings, ChevronDown, Plus } from 'lucide-react';
+import { Search, Settings, ChevronDown, MoreHorizontal } from 'lucide-react';
+import FilterDropdown from './FilterDropdown';
+import { FilterState } from '../types';
 
 interface CustomerListHeaderProps {
   onAddCustomer: () => void;
+  filters: FilterState;
+  onFilterChange: (key: keyof FilterState, value: string) => void;
+  organizations: string[];
+  sources: string[];
+  totalCount: number;
+  activeView: string;
+  onViewChange: (view: string) => void;
 }
 
-const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ onAddCustomer }) => {
+const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ 
+  onAddCustomer, 
+  filters, 
+  onFilterChange,
+  organizations,
+  sources,
+  totalCount,
+  activeView,
+  onViewChange
+}) => {
   return (
     <div className="px-8 py-5 border-b border-gray-200 bg-white">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Customer</h1>
-          <p className="text-sm text-gray-500">324 Customer</p>
+          <p className="text-sm text-gray-500">{totalCount} Customer</p>
         </div>
         <div className="flex items-center gap-3">
-            <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-md">
+            <button 
+              onClick={() => alert('Bulk actions menu')}
+              className="p-2 text-gray-500 hover:bg-gray-100 rounded-md"
+            >
                 <MoreHorizontal size={20} />
             </button>
             <div className="flex items-center bg-green-500 text-white rounded-md overflow-hidden shadow-sm">
@@ -25,7 +46,10 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ onAddCustomer }
                     Add customer
                 </button>
                 <div className="w-px h-6 bg-green-600"></div>
-                <button className="px-2 py-2 hover:bg-green-600 transition-colors">
+                <button 
+                  onClick={() => alert('Import/Export options')}
+                  className="px-2 py-2 hover:bg-green-600 transition-colors"
+                >
                     <ChevronDown size={16} />
                 </button>
             </div>
@@ -33,13 +57,15 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ onAddCustomer }
       </div>
 
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4 flex-1">
+        <div className="flex items-center gap-6 flex-1">
           {/* Search */}
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
             <input 
               type="text" 
-              placeholder="Search" 
+              placeholder="Search by name or email" 
+              value={filters.search}
+              onChange={(e) => onFilterChange('search', e.target.value)}
               className="w-full pl-10 pr-12 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-50 transition-all"
             />
             <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -49,33 +75,48 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ onAddCustomer }
           </div>
 
           {/* Filters */}
-          <div className="flex items-center gap-4">
-             <button className="flex items-center gap-2 text-sm text-gray-600 font-medium hover:text-gray-900">
-                <span>Date Created</span>
-                <ChevronDown size={14} />
-             </button>
-             <button className="flex items-center gap-2 text-sm text-gray-600 font-medium hover:text-gray-900">
-                <span>Organization</span>
-                <ChevronDown size={14} />
-             </button>
-             <button className="flex items-center gap-2 text-sm text-gray-600 font-medium hover:text-gray-900">
-                <span>All Source</span>
-                <ChevronDown size={14} />
-             </button>
+          <div className="flex items-center gap-6">
+             <FilterDropdown 
+               label="Organization" 
+               value={filters.organization} 
+               options={organizations} 
+               onChange={(val) => onFilterChange('organization', val)} 
+             />
+             <FilterDropdown 
+               label="All Source" 
+               value={filters.source} 
+               options={sources} 
+               onChange={(val) => onFilterChange('source', val)} 
+             />
+             <FilterDropdown 
+               label="Tag" 
+               value={filters.tag} 
+               options={["Slow response", "Fast Response", "No response", "New"]} 
+               onChange={(val) => onFilterChange('tag', val)} 
+             />
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-             <button className="flex items-center gap-2 text-sm text-gray-600 font-medium hover:text-gray-900">
+             <button 
+              onClick={() => alert('Manage Columns Modal')}
+              className="flex items-center gap-2 text-sm text-gray-600 font-medium hover:text-gray-900"
+             >
                 <Settings size={16} />
                 <span>Manage Column</span>
              </button>
              
              <div className="flex items-center bg-gray-100 rounded-md p-1 border border-gray-200">
-                <button className="px-3 py-1 text-xs font-medium bg-white shadow-sm rounded-sm text-gray-900">
+                <button 
+                  onClick={() => onViewChange('Customer List')}
+                  className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Customer List' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+                >
                     Customer List
                 </button>
-                <button className="px-3 py-1 text-xs font-medium text-gray-500 hover:text-gray-900">
+                <button 
+                  onClick={() => onViewChange('Organization')}
+                  className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Organization' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+                >
                     Organization
                 </button>
              </div>
@@ -84,15 +125,5 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ onAddCustomer }
     </div>
   );
 };
-
-function MoreHorizontal({ size }: { size: number }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="1" />
-      <circle cx="19" cy="12" r="1" />
-      <circle cx="5" cy="12" r="1" />
-    </svg>
-  );
-}
 
 export default CustomerListHeader;

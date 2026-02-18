@@ -1,53 +1,94 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import Sidebar from './components/Sidebar';
 import CustomerListHeader from './components/CustomerListHeader';
 import CustomerTable from './components/CustomerTable';
 import CustomerPreview from './components/CustomerPreview';
 import AddCustomerModal from './components/AddCustomerModal';
-import { MOCK_CUSTOMERS } from './constants';
-import { Customer, SortField, SortOrder } from './types';
+import { Customer } from './types';
+import { useCustomers } from './hooks/useCustomers';
 
 const App: React.FC = () => {
-  const [customers, setCustomers] = useState<Customer[]>(MOCK_CUSTOMERS);
+  const { 
+    customers, 
+    totalCount, 
+    filters, 
+    sortField, 
+    sortOrder, 
+    updateFilter, 
+    handleSort, 
+    addCustomer,
+    uniqueOrganizations,
+    uniqueSources
+  } = useCustomers();
+
+  // Navigation & View States
+  const [activeSidebarItem, setActiveSidebarItem] = useState('Customer');
+  const [activeHeaderView, setActiveHeaderView] = useState('Customer List');
+  
+  // Selection & Favorites
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
+  
+  // UI States
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  
-  const [sortField, setSortField] = useState<SortField>('dateCreated');
-  const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
 
   const handleSelectCustomer = (customer: Customer) => {
-    // If clicking the same customer, close it (toggle)
-    if (selectedCustomer?.id === customer.id) {
-        setSelectedCustomer(null);
-    } else {
-        setSelectedCustomer(customer);
-    }
+    setSelectedCustomer(customer);
   };
 
   const handleClosePreview = () => {
     setSelectedCustomer(null);
   };
 
-  const handleSort = (field: SortField) => {
-    if (sortField === field) {
-      setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc');
+  // Preview Navigation Logic
+  const navigatePreview = (direction: 'prev' | 'next') => {
+    if (!selectedCustomer) return;
+    const currentIndex = customers.findIndex(c => c.id === selectedCustomer.id);
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex;
+    if (direction === 'next' && currentIndex < customers.length - 1) {
+      nextIndex = currentIndex + 1;
+    } else if (direction === 'prev' && currentIndex > 0) {
+      nextIndex = currentIndex - 1;
+    }
+    setSelectedCustomer(customers[nextIndex]);
+  };
+
+  const handleToggleFavorite = (id: string) => {
+    setFavoriteIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleToggleSelect = (id: string) => {
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+      setSelectedIds(new Set(customers.map(c => c.id)));
     } else {
-      setSortField(field);
-      // Default to ascending for text fields, but descending feels natural for dates. 
-      // Keeping it simple: default new sort to asc.
-      setSortOrder('asc');
+      setSelectedIds(new Set());
     }
   };
 
-  const handleAddCustomer = (newCustomerData: Partial<Customer>) => {
+  const handleAddCustomerSubmit = (newCustomerData: Partial<Customer>) => {
     const newCustomer: Customer = {
       id: Math.random().toString(36).substr(2, 9),
       name: newCustomerData.name || 'Unknown',
       email: newCustomerData.email || 'no-email@example.com',
       phone: newCustomerData.phone || '',
       organization: newCustomerData.organization || { name: 'Unknown', logo: '' },
-      
-      // Defaults
       avatar: `https://i.pravatar.cc/150?u=${Math.random()}`,
       dateCreated: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
       tags: ['New'],
@@ -65,65 +106,63 @@ const App: React.FC = () => {
       activities: []
     };
     
-    // Add to the beginning of the list
-    setCustomers([newCustomer, ...customers]);
+    addCustomer(newCustomer);
     setIsAddModalOpen(false);
   };
 
-  const sortedCustomers = useMemo(() => {
-    return [...customers].sort((a, b) => {
-      let result = 0;
-      switch (sortField) {
-        case 'name':
-          result = a.name.localeCompare(b.name);
-          break;
-        case 'email':
-          result = a.email.localeCompare(b.email);
-          break;
-        case 'organization':
-          result = a.organization.name.localeCompare(b.organization.name);
-          break;
-        case 'dateCreated':
-          result = new Date(a.dateCreated).getTime() - new Date(b.dateCreated).getTime();
-          break;
-      }
-      return sortOrder === 'asc' ? result : -result;
-    });
-  }, [customers, sortField, sortOrder]);
+  const currentPreviewIndex = selectedCustomer 
+    ? customers.findIndex(c => c.id === selectedCustomer.id) + 1 
+    : 0;
 
   return (
     <div className="flex h-screen w-full bg-gray-50 overflow-hidden font-sans">
-      {/* Left Sidebar */}
-      <Sidebar />
+      <Sidebar 
+        activeItem={activeSidebarItem} 
+        onItemClick={setActiveSidebarItem} 
+      />
 
-      {/* Main Content Area */}
       <div className="flex flex-col flex-1 h-screen overflow-hidden relative">
-        <CustomerListHeader onAddCustomer={() => setIsAddModalOpen(true)} />
+        <CustomerListHeader 
+          onAddCustomer={() => setIsAddModalOpen(true)} 
+          filters={filters}
+          onFilterChange={updateFilter}
+          organizations={uniqueOrganizations}
+          sources={uniqueSources}
+          totalCount={totalCount}
+          activeView={activeHeaderView}
+          onViewChange={setActiveHeaderView}
+        />
         
         <CustomerTable 
-          customers={sortedCustomers} 
+          customers={customers} 
           onSelectCustomer={handleSelectCustomer}
           selectedCustomerId={selectedCustomer?.id}
           sortField={sortField}
           sortOrder={sortOrder}
           onSort={handleSort}
+          selectedIds={selectedIds}
+          favoriteIds={favoriteIds}
+          onToggleFavorite={handleToggleFavorite}
+          onToggleSelect={handleToggleSelect}
+          onSelectAll={handleSelectAll}
         />
         
-        {/* Detail Drawer - Overlay on top of content */}
         {selectedCustomer && (
            <div className="absolute inset-y-0 right-0 z-20 shadow-xl animate-slide-in-right">
              <CustomerPreview 
                customer={selectedCustomer} 
                onClose={handleClosePreview}
+               onNavigate={navigatePreview}
+               currentIndex={currentPreviewIndex}
+               totalCount={customers.length}
              />
            </div>
         )}
 
-        {/* Add Customer Modal */}
         <AddCustomerModal 
           isOpen={isAddModalOpen} 
           onClose={() => setIsAddModalOpen(false)}
-          onSave={handleAddCustomer}
+          onSave={handleAddCustomerSubmit}
         />
       </div>
     </div>
