@@ -1,6 +1,6 @@
 import React from 'react';
 import { Customer, SortField, SortOrder, ColumnId, AVAILABLE_COLUMNS } from '../types';
-import { Star, MoreHorizontal, ChevronUp, ChevronDown, UserCircle, Mail, Trash2, MessageSquare } from 'lucide-react';
+import { Star, MoreHorizontal, ChevronUp, ChevronDown, UserCircle, Mail, Trash2, MessageSquare, MessageCircle } from 'lucide-react';
 import ActionMenu from './ActionMenu';
 import EmptyState from './EmptyState';
 
@@ -20,6 +20,8 @@ interface CustomerTableProps {
   onDeleteOne: (id: string) => void;
   onClearFilters: () => void;
   onSendSMS: (customer: Customer) => void;
+  onSendEmail: (customer: Customer) => void;
+  onSendWhatsapp: (customer: Customer) => void;
 }
 
 const CustomerTable: React.FC<CustomerTableProps> = ({ 
@@ -37,7 +39,9 @@ const CustomerTable: React.FC<CustomerTableProps> = ({
   visibleColumns,
   onDeleteOne,
   onClearFilters,
-  onSendSMS
+  onSendSMS,
+  onSendEmail,
+  onSendWhatsapp
 }) => {
 
   const handleRowKeyDown = (e: React.KeyboardEvent, customer: Customer) => {
@@ -59,22 +63,26 @@ const CustomerTable: React.FC<CustomerTableProps> = ({
         key={field}
         scope="col"
         aria-sort={ariaSort}
-        className="py-3 px-4 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-50 select-none group/header transition-colors focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-500"
+        className={`py-3 px-4 border-b text-xs font-bold uppercase tracking-wider cursor-pointer select-none group/header transition-all relative
+          ${isActive ? 'border-indigo-500 bg-indigo-50/50 text-indigo-900' : 'border-gray-200 text-gray-500 hover:bg-gray-50'}
+          focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-500`}
         onClick={() => onSort(field)}
       >
         <button 
-          className="flex items-center gap-1 w-full text-left font-semibold uppercase tracking-wider focus:outline-none"
+          className="flex items-center gap-1.5 w-full text-left font-bold uppercase tracking-wider focus:outline-none"
           aria-label={`Sort by ${label} ${isActive ? (sortOrder === 'asc' ? 'descending' : 'ascending') : 'ascending'}`}
         >
-          <span className={isActive ? 'text-gray-900' : 'text-gray-500'}>{label}</span>
-          {isActive ? (
-             sortOrder === 'asc' ? <ChevronUp size={14} className="text-indigo-600" aria-hidden="true" /> : <ChevronDown size={14} className="text-indigo-600" aria-hidden="true" />
-          ) : (
-             <div className="flex flex-col -space-y-1 opacity-0 group-hover/header:opacity-100 transition-opacity" aria-hidden="true">
-               <ChevronUp size={10} className="text-gray-300" />
-               <ChevronDown size={10} className="text-gray-300" />
-             </div>
-          )}
+          <span>{label}</span>
+          <div className="flex items-center">
+            {isActive ? (
+               sortOrder === 'asc' ? <ChevronUp size={14} className="text-indigo-600" aria-hidden="true" /> : <ChevronDown size={14} className="text-indigo-600" aria-hidden="true" />
+            ) : (
+               <div className="flex flex-col -space-y-1.5 opacity-0 group-hover/header:opacity-100 transition-opacity" aria-hidden="true">
+                 <ChevronUp size={10} className="text-gray-300" />
+                 <ChevronDown size={10} className="text-gray-300" />
+               </div>
+            )}
+          </div>
         </button>
       </th>
     );
@@ -230,7 +238,8 @@ const CustomerTable: React.FC<CustomerTableProps> = ({
                         options={[
                           { label: 'View Profile', icon: <UserCircle size={14} />, onClick: () => onSelectCustomer(customer) },
                           { label: 'Send SMS', icon: <MessageSquare size={14} />, onClick: () => onSendSMS(customer) },
-                          { label: 'Send Email', icon: <Mail size={14} />, onClick: () => alert(`Opening email to ${customer.email}`) },
+                          { label: 'Send WhatsApp', icon: <MessageCircle size={14} />, onClick: () => onSendWhatsapp(customer) },
+                          { label: 'Send Email', icon: <Mail size={14} />, onClick: () => onSendEmail(customer) },
                           { label: 'Delete Customer', icon: <Trash2 size={14} />, onClick: () => onDeleteOne(customer.id), variant: 'danger' },
                         ]}
                       />

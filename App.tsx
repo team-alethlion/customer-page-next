@@ -8,6 +8,8 @@ import OrganizationView from './components/OrganizationView';
 import BulkEditModal from './components/BulkEditModal';
 import ConfirmationModal from './components/ConfirmationModal';
 import SendSMSModal from './components/SendSMSModal';
+import SendEmailModal from './components/SendEmailModal';
+import SendWhatsappModal from './components/SendWhatsappModal';
 import { Customer, ColumnId, AVAILABLE_COLUMNS } from './types';
 import { useCustomers } from './hooks/useCustomers';
 import { deleteCustomersAction, bulkUpdateCustomersAction } from './actions/customer';
@@ -44,8 +46,12 @@ const App: React.FC = () => {
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isBulkEditModalOpen, setIsBulkEditModalOpen] = useState(false);
+  
+  // Messaging Modals States
   const [isSMSModalOpen, setIsSMSModalOpen] = useState(false);
-  const [customerToSMS, setCustomerToSMS] = useState<Customer | null>(null);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
+  const [isWhatsappModalOpen, setIsWhatsappModalOpen] = useState(false);
+  const [customerToMessage, setCustomerToMessage] = useState<Customer | null>(null);
   
   // Deletion Modal State
   const [deletionConfig, setDeletionConfig] = useState<{
@@ -158,17 +164,44 @@ const App: React.FC = () => {
     setIsAddModalOpen(false);
   };
 
+  // Messaging Handlers
   const handleOpenSMSModal = (customer: Customer) => {
-    setCustomerToSMS(customer);
+    setCustomerToMessage(customer);
     setIsSMSModalOpen(true);
+  };
+
+  const handleOpenEmailModal = (customer: Customer) => {
+    setCustomerToMessage(customer);
+    setIsEmailModalOpen(true);
+  };
+
+  const handleOpenWhatsappModal = (customer: Customer) => {
+    setCustomerToMessage(customer);
+    setIsWhatsappModalOpen(true);
   };
 
   const handleSendSMS = (customerId: string, message: string) => {
     const customer = customers.find(c => c.id === customerId);
-    console.log(`Sending SMS to ${customer?.name} (${customer?.phone}): ${message}`);
+    console.log(`Sending SMS to ${customer?.name}: ${message}`);
     alert(`SMS sent to ${customer?.name}!`);
     setIsSMSModalOpen(false);
-    setCustomerToSMS(null);
+    setCustomerToMessage(null);
+  };
+
+  const handleSendEmail = (customerId: string, subject: string, body: string) => {
+    const customer = customers.find(c => c.id === customerId);
+    console.log(`Sending Email to ${customer?.email}: ${subject} - ${body}`);
+    alert(`Email sent to ${customer?.name}!`);
+    setIsEmailModalOpen(false);
+    setCustomerToMessage(null);
+  };
+
+  const handleSendWhatsapp = (customerId: string, message: string) => {
+    const customer = customers.find(c => c.id === customerId);
+    console.log(`Sending WhatsApp to ${customer?.phone}: ${message}`);
+    alert(`WhatsApp message sent to ${customer?.name}!`);
+    setIsWhatsappModalOpen(false);
+    setCustomerToMessage(null);
   };
 
   const currentPreviewIndex = selectedCustomer 
@@ -216,6 +249,8 @@ const App: React.FC = () => {
             onDeleteOne={handleDeleteOne}
             onClearFilters={resetFilters}
             onSendSMS={handleOpenSMSModal}
+            onSendEmail={handleOpenEmailModal}
+            onSendWhatsapp={handleOpenWhatsappModal}
           />
         ) : (
           <OrganizationView />
@@ -260,10 +295,30 @@ const App: React.FC = () => {
           isOpen={isSMSModalOpen}
           onClose={() => {
             setIsSMSModalOpen(false);
-            setCustomerToSMS(null);
+            setCustomerToMessage(null);
           }}
-          customer={customerToSMS}
+          customer={customerToMessage}
           onSend={handleSendSMS}
+        />
+
+        <SendEmailModal
+          isOpen={isEmailModalOpen}
+          onClose={() => {
+            setIsEmailModalOpen(false);
+            setCustomerToMessage(null);
+          }}
+          customer={customerToMessage}
+          onSend={handleSendEmail}
+        />
+
+        <SendWhatsappModal
+          isOpen={isWhatsappModalOpen}
+          onClose={() => {
+            setIsWhatsappModalOpen(false);
+            setCustomerToMessage(null);
+          }}
+          customer={customerToMessage}
+          onSend={handleSendWhatsapp}
         />
       </div>
     </div>
