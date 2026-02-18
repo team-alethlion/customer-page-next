@@ -54,3 +54,21 @@ export interface FilterState {
   source: string;
   tag: string;
 }
+
+export type ColumnId = 'name' | 'email' | 'phone' | 'dateCreated' | 'organization' | 'tags' | 'latestUpdate';
+
+export interface ColumnDefinition {
+  id: ColumnId;
+  label: string;
+  sortable: boolean;
+}
+
+export const AVAILABLE_COLUMNS: ColumnDefinition[] = [
+  { id: 'name', label: 'Name', sortable: true },
+  { id: 'email', label: 'Email', sortable: true },
+  { id: 'phone', label: 'Phone number', sortable: false },
+  { id: 'dateCreated', label: 'Date created', sortable: true },
+  { id: 'organization', label: 'Organization', sortable: true },
+  { id: 'tags', label: 'Tags', sortable: false },
+  { id: 'latestUpdate', label: 'Latest update', sortable: false },
+];

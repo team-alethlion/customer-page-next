@@ -1,10 +1,9 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Customer, SortField, SortOrder, FilterState } from '../types';
-import { filterCustomers, sortCustomers } from '../utils/customerLogic';
-import { MOCK_CUSTOMERS } from '../constants';
+import { fetchCustomersAction, createCustomerAction, getMetadataAction } from '../actions/customer';
 
 export const useCustomers = () => {
-  const [customers, setCustomers] = useState<Customer[]>(MOCK_CUSTOMERS);
+  const [customers, setCustomers] = useState<Customer[]>([]);
   const [sortField, setSortField] = useState<SortField>('dateCreated');
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
   const [filters, setFilters] = useState<FilterState>({
@@ -13,6 +12,18 @@ export const useCustomers = () => {
     source: '',
     tag: '',
   });
+
+  const [metadata, setMetadata] = useState(() => getMetadataAction());
+
+  const refreshData = useCallback(async () => {
+    const filteredAndSorted = await fetchCustomersAction(filters, sortField, sortOrder);
+    setCustomers(filteredAndSorted);
+    setMetadata(getMetadataAction());
+  }, [filters, sortField, sortOrder]);
+
+  useEffect(() => {
+    refreshData();
+  }, [refreshData]);
 
   const updateFilter = useCallback((key: keyof FilterState, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -27,34 +38,22 @@ export const useCustomers = () => {
     }
   }, [sortField]);
 
-  const addCustomer = useCallback((newCustomer: Customer) => {
-    setCustomers((prev) => [newCustomer, ...prev]);
-  }, []);
-
-  const filteredAndSortedCustomers = useMemo(() => {
-    const filtered = filterCustomers(customers, filters);
-    return sortCustomers(filtered, sortField, sortOrder);
-  }, [customers, filters, sortField, sortOrder]);
-
-  const uniqueOrganizations = useMemo(() => 
-    Array.from(new Set(customers.map(c => c.organization.name))).sort(),
-  [customers]);
-
-  const uniqueSources = useMemo(() => 
-    Array.from(new Set(customers.map(c => c.source))).sort(),
-  [customers]);
+  const addCustomer = useCallback(async (newCustomerData: Partial<Customer>) => {
+    await createCustomerAction(newCustomerData);
+    await refreshData();
+  }, [refreshData]);
 
   return {
-    customers: filteredAndSortedCustomers,
-    totalCount: customers.length,
-    filteredCount: filteredAndSortedCustomers.length,
+    customers,
+    totalCount: metadata.totalCount,
+    filteredCount: customers.length,
     filters,
     sortField,
     sortOrder,
     updateFilter,
     handleSort,
     addCustomer,
-    uniqueOrganizations,
-    uniqueSources
+    uniqueOrganizations: metadata.organizations,
+    uniqueSources: metadata.sources
   };
 };

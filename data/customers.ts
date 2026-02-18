@@ -1,0 +1,111 @@
+import { Customer } from '../types';
+
+export const INITIAL_CUSTOMERS: Customer[] = [
+  {
+    id: '1',
+    name: 'Santi Cazorla',
+    email: 'hello@santi.com',
+    secondaryEmail: 'ask.me@santi.com',
+    avatar: 'https://i.pravatar.cc/150?u=1',
+    phone: '(209) 555-0104',
+    dateCreated: 'Nov 11, 2023',
+    organization: { name: 'Microsoft', logo: 'https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg' },
+    tags: ['Slow response'],
+    latestUpdate: '5 days ago',
+    source: 'Contact us form',
+    location: 'United Kingdom, Europe',
+    timezone: 'UTC+07:00',
+    language: 'English, Italian',
+    assignee: 'Fikri Studio',
+    totalTickets: 16,
+    overdueTickets: 4,
+    avgResponseTime: '25:00',
+    totalResponseTime: '1:32:08',
+    tickets: [
+      {
+        id: 'TC-196',
+        title: 'Defective Item Received',
+        type: 'Question',
+        priority: 'Medium',
+        assignedTo: 'Bagus Fikri',
+        requestDate: '01/08/2023, 09:00AM',
+        status: 'Open'
+      }
+    ],
+    activities: [
+      {
+        id: 'a1',
+        type: 'added_contact',
+        description: 'Santi Cazorla was added to contacts',
+        timestamp: '11:12 AM - May 17, 2023',
+        user: 'System'
+      }
+    ]
+  },
+  {
+    id: '2',
+    name: 'Fast Respone',
+    email: 'guyhawkins@mail.com',
+    avatar: 'https://i.pravatar.cc/150?u=2',
+    phone: '(916) 390-7143',
+    dateCreated: 'Nov 07, 2023',
+    organization: { name: 'Meta Platform', logo: '' },
+    tags: ['No response'],
+    latestUpdate: '5 days ago',
+    source: 'Email',
+    location: 'USA',
+    timezone: 'UTC-05:00',
+    language: 'English',
+    assignee: 'Fikri Studio',
+    totalTickets: 2,
+    overdueTickets: 0,
+    avgResponseTime: '05:00',
+    totalResponseTime: '00:15:00',
+    tickets: [],
+    activities: []
+  },
+  {
+    id: '3',
+    name: 'Arlene McCoy',
+    email: 'arlenemccoy@mail.com',
+    avatar: 'https://i.pravatar.cc/150?u=3',
+    phone: '(234) 048-2260',
+    dateCreated: 'Nov 06, 2023',
+    organization: { name: 'MAC Tools', logo: '' },
+    tags: ['Fast Response'],
+    latestUpdate: '5 days ago',
+    source: 'Phone',
+    location: 'Canada',
+    timezone: 'UTC-04:00',
+    language: 'English, French',
+    assignee: 'Bagus Fikri',
+    totalTickets: 5,
+    overdueTickets: 1,
+    avgResponseTime: '12:00',
+    totalResponseTime: '1:00:00',
+    tickets: [],
+    activities: []
+  },
+  {
+    id: '4',
+    name: 'Darlene Robertson',
+    email: 'darlenero...n@mail.com',
+    avatar: 'https://i.pravatar.cc/150?u=4',
+    phone: '(279) 485-4275',
+    dateCreated: 'Nov 04, 2023',
+    organization: { name: 'Daemon', logo: '' },
+    tags: ['No response'],
+    latestUpdate: '5 days ago',
+    source: 'Twitter',
+    location: 'Germany',
+    timezone: 'UTC+01:00',
+    language: 'German, English',
+    assignee: 'Fikri Studio',
+    totalTickets: 1,
+    overdueTickets: 0,
+    avgResponseTime: '45:00',
+    totalResponseTime: '00:45:00',
+    tickets: [],
+    activities: []
+  }
+];

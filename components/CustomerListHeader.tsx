@@ -1,10 +1,15 @@
 import React from 'react';
-import { Search, Settings, ChevronDown, MoreHorizontal } from 'lucide-react';
+import { Search, ChevronDown, MoreHorizontal, FileDown, FileUp, Trash2, Tag, Copy, Edit3 } from 'lucide-react';
 import FilterDropdown from './FilterDropdown';
-import { FilterState } from '../types';
+import ColumnManager from './ColumnManager';
+import ActionMenu from './ActionMenu';
+import { FilterState, ColumnId } from '../types';
 
 interface CustomerListHeaderProps {
   onAddCustomer: () => void;
+  onBulkDelete: () => void;
+  onBulkEdit: () => void;
+  selectedCount: number;
   filters: FilterState;
   onFilterChange: (key: keyof FilterState, value: string) => void;
   organizations: string[];
@@ -12,17 +17,24 @@ interface CustomerListHeaderProps {
   totalCount: number;
   activeView: string;
   onViewChange: (view: string) => void;
+  visibleColumns: ColumnId[];
+  onToggleColumn: (id: ColumnId) => void;
 }
 
 const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({ 
   onAddCustomer, 
+  onBulkDelete,
+  onBulkEdit,
+  selectedCount,
   filters, 
   onFilterChange,
   organizations,
   sources,
   totalCount,
   activeView,
-  onViewChange
+  onViewChange,
+  visibleColumns,
+  onToggleColumn
 }) => {
   return (
     <div className="px-8 py-5 border-b border-gray-200 bg-white">
@@ -32,12 +44,31 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
           <p className="text-sm text-gray-500">{totalCount} Customer</p>
         </div>
         <div className="flex items-center gap-3">
-            <button 
-              onClick={() => alert('Bulk actions menu')}
-              className="p-2 text-gray-500 hover:bg-gray-100 rounded-md"
-            >
-                <MoreHorizontal size={20} />
-            </button>
+            {selectedCount > 0 && (
+              <button 
+                onClick={onBulkEdit}
+                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-all border border-indigo-100 animate-in fade-in slide-in-from-right-2"
+              >
+                <Edit3 size={16} />
+                Bulk Edit ({selectedCount})
+              </button>
+            )}
+
+            <ActionMenu 
+              title={selectedCount > 0 ? `Selected (${selectedCount})` : 'Bulk Actions'}
+              trigger={
+                <button className={`p-2 rounded-md transition-colors ${selectedCount > 0 ? 'text-indigo-600 bg-indigo-50' : 'text-gray-500 hover:bg-gray-100'}`}>
+                  <MoreHorizontal size={20} />
+                </button>
+              }
+              options={[
+                { label: 'Bulk Edit', icon: <Edit3 size={16} />, onClick: onBulkEdit, disabled: selectedCount === 0 },
+                { label: 'Add Tag', icon: <Tag size={16} />, onClick: () => alert('Add tag to selection'), disabled: selectedCount === 0 },
+                { label: 'Export Selected', icon: <FileDown size={16} />, onClick: () => alert('Exporting selected customers...'), disabled: selectedCount === 0 },
+                { label: 'Delete Selected', icon: <Trash2 size={16} />, onClick: onBulkDelete, variant: 'danger', disabled: selectedCount === 0 },
+              ]}
+            />
+
             <div className="flex items-center bg-green-500 text-white rounded-md overflow-hidden shadow-sm">
                 <button 
                   onClick={onAddCustomer}
@@ -46,12 +77,19 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
                     Add customer
                 </button>
                 <div className="w-px h-6 bg-green-600"></div>
-                <button 
-                  onClick={() => alert('Import/Export options')}
-                  className="px-2 py-2 hover:bg-green-600 transition-colors"
-                >
-                    <ChevronDown size={16} />
-                </button>
+                <ActionMenu 
+                  align="right"
+                  trigger={
+                    <button className="px-2 py-2 hover:bg-green-600 transition-colors">
+                      <ChevronDown size={16} />
+                    </button>
+                  }
+                  options={[
+                    { label: 'Import from CSV', icon: <FileUp size={16} />, onClick: () => alert('CSV Import tool opening...') },
+                    { label: 'Export to Excel', icon: <FileDown size={16} />, onClick: () => alert('Excel export starting...') },
+                    { label: 'Download Template', icon: <Copy size={16} />, onClick: () => alert('Downloading CSV template...') },
+                  ]}
+                />
             </div>
         </div>
       </div>
@@ -68,43 +106,18 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
               onChange={(e) => onFilterChange('search', e.target.value)}
               className="w-full pl-10 pr-12 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-50 transition-all"
             />
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                <span className="text-xs text-gray-400 border border-gray-200 rounded px-1">⌘</span>
-                <span className="text-xs text-gray-400 border border-gray-200 rounded px-1">K</span>
-            </div>
           </div>
 
           {/* Filters */}
           <div className="flex items-center gap-6">
-             <FilterDropdown 
-               label="Organization" 
-               value={filters.organization} 
-               options={organizations} 
-               onChange={(val) => onFilterChange('organization', val)} 
-             />
-             <FilterDropdown 
-               label="All Source" 
-               value={filters.source} 
-               options={sources} 
-               onChange={(val) => onFilterChange('source', val)} 
-             />
-             <FilterDropdown 
-               label="Tag" 
-               value={filters.tag} 
-               options={["Slow response", "Fast Response", "No response", "New"]} 
-               onChange={(val) => onFilterChange('tag', val)} 
-             />
+             <FilterDropdown label="Organization" value={filters.organization} options={organizations} onChange={(val) => onFilterChange('organization', val)} />
+             <FilterDropdown label="All Source" value={filters.source} options={sources} onChange={(val) => onFilterChange('source', val)} />
+             <FilterDropdown label="Tag" value={filters.tag} options={["Slow response", "Fast Response", "No response", "New"]} onChange={(val) => onFilterChange('tag', val)} />
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-             <button 
-              onClick={() => alert('Manage Columns Modal')}
-              className="flex items-center gap-2 text-sm text-gray-600 font-medium hover:text-gray-900"
-             >
-                <Settings size={16} />
-                <span>Manage Column</span>
-             </button>
+             <ColumnManager visibleColumns={visibleColumns} onToggleColumn={onToggleColumn} />
              
              <div className="flex items-center bg-gray-100 rounded-md p-1 border border-gray-200">
                 <button 

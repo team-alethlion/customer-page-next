@@ -14,7 +14,7 @@ import {
   HelpCircle,
   Settings
 } from 'lucide-react';
-import { SIDEBAR_ITEMS } from '../constants';
+import { SIDEBAR_ITEMS } from '../data/navigation';
 
 interface SidebarProps {
   activeItem: string;
