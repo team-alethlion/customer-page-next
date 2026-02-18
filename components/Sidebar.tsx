@@ -1,0 +1,123 @@
+import React from 'react';
+import { 
+  LayoutDashboard, 
+  Inbox, 
+  Bell, 
+  Ticket, 
+  Book, 
+  Users, 
+  MessageSquare, 
+  BarChart, 
+  Phone, 
+  MessageCircle, 
+  Plus, 
+  HelpCircle,
+  Settings,
+  MoreHorizontal
+} from 'lucide-react';
+import { SIDEBAR_ITEMS } from '../constants';
+
+const Sidebar: React.FC = () => {
+  return (
+    <div className="w-64 bg-gray-100 h-screen flex flex-col border-r border-gray-200 flex-shrink-0">
+      {/* Header / User */}
+      <div className="p-4 flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-indigo-900 text-white flex items-center justify-center font-bold text-xs">
+              FIK
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-gray-800">Fikri Studio</h2>
+              <p className="text-xs text-gray-500">Agent Admin</p>
+            </div>
+        </div>
+        <button className="text-gray-400 hover:text-gray-600">
+           <Settings size={16} />
+        </button>
+      </div>
+
+      {/* Navigation Items */}
+      <nav className="flex-1 overflow-y-auto px-3 space-y-1">
+        {SIDEBAR_ITEMS.map((item) => {
+          const Icon = {
+            LayoutDashboard, Inbox, Bell, Ticket, Book, Users, MessageSquare, BarChart
+          }[item.icon] || LayoutDashboard;
+
+          return (
+            <div
+              key={item.label}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-colors ${
+                item.active 
+                  ? 'bg-gray-200 text-gray-900' 
+                  : 'text-gray-600 hover:bg-gray-200 hover:text-gray-900'
+              }`}
+            >
+              <Icon size={18} />
+              {item.label}
+            </div>
+          );
+        })}
+
+        <div className="mt-8 mb-2 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+          Conversation
+        </div>
+        <div className="flex items-center justify-between px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-md cursor-pointer">
+          <div className="flex items-center gap-3">
+             <Phone size={18} />
+             <div>
+               <p className="font-medium">Call</p>
+               <p className="text-xs text-gray-500">(123) 45678...</p>
+             </div>
+          </div>
+          <span className="bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">1</span>
+        </div>
+        <div className="flex items-center justify-between px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-md cursor-pointer">
+           <div className="flex items-center gap-3">
+             <MessageCircle size={18} />
+             <span>Side Conversa...</span>
+           </div>
+           <span className="text-xs text-gray-500">0</span>
+        </div>
+
+        <div className="mt-8 mb-2 px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+          Pinned Tickets
+        </div>
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-md cursor-pointer">
+             <span className="w-2 h-2 rounded-full bg-green-500"></span>
+             <span className="truncate">#TC-192 production...</span>
+          </div>
+          <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-md cursor-pointer">
+             <span className="w-2 h-2 rounded-full bg-green-500"></span>
+             <span className="truncate">#TC-191 payment...</span>
+          </div>
+        </div>
+        
+        <div className="mt-4 px-3">
+           <button className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+             <Plus size={16} />
+             Add new
+           </button>
+        </div>
+      </nav>
+
+      {/* Footer */}
+      <div className="p-4 border-t border-gray-200">
+         <div className="flex items-center gap-2 text-sm text-gray-600 mb-6 cursor-pointer hover:text-gray-900">
+            <HelpCircle size={18} />
+            Help & Support
+         </div>
+         <div className="flex items-center justify-between">
+           <div className="flex items-center gap-2">
+             <span className="font-bold text-gray-800">Kirridesk</span>
+           </div>
+           <div className="border border-gray-300 rounded p-1 cursor-pointer">
+             <span className="text-xs text-gray-500">⌘K</span>
+           </div>
+         </div>
+      </div>
+    </div>
+  );
+};
+
+export default Sidebar;
