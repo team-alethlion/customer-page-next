@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Customer, SortField, SortOrder, FilterState } from '../types';
-import { fetchCustomersAction, createCustomerAction, getMetadataAction } from '../actions/customer';
+import { fetchCustomersAction, createCustomerAction, getMetadataAction, updateCustomerAction } from '../actions/customer';
 
 export const useCustomers = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -52,6 +52,11 @@ export const useCustomers = () => {
     await refreshData();
   }, [refreshData]);
 
+  const updateCustomer = useCallback(async (id: string, updates: Partial<Customer>) => {
+    await updateCustomerAction(id, updates);
+    await refreshData();
+  }, [refreshData]);
+
   return {
     customers,
     totalCount: metadata.totalCount,
@@ -63,6 +68,7 @@ export const useCustomers = () => {
     resetFilters,
     handleSort,
     addCustomer,
+    updateCustomer,
     uniqueOrganizations: metadata.organizations,
     uniqueSources: metadata.sources
   };

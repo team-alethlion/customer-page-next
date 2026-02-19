@@ -24,6 +24,7 @@ const Dashboard: React.FC = () => {
     resetFilters,
     handleSort, 
     addCustomer,
+    updateCustomer,
     uniqueOrganizations,
     uniqueSources
   } = useCustomers();
@@ -146,7 +147,7 @@ const Dashboard: React.FC = () => {
     if (deletionConfig.ids.length === 0) return;
     await deleteCustomersAction(deletionConfig.ids);
     setSelectedIds(new Set());
-    window.location.reload(); 
+    // Refresh page or state logic is handled by hook re-fetching
   };
 
   const handleBulkEditSubmit = async (updates: Partial<Customer>) => {
@@ -154,7 +155,6 @@ const Dashboard: React.FC = () => {
     await bulkUpdateCustomersAction(Array.from(selectedIds), updates);
     setIsBulkEditModalOpen(false);
     setSelectedIds(new Set());
-    window.location.reload();
   };
 
   const handleAddCustomerSubmit = (newCustomerData: Partial<Customer>) => {
@@ -200,6 +200,15 @@ const Dashboard: React.FC = () => {
     alert(`WhatsApp message sent to ${customer?.name}!`);
     setIsWhatsappModalOpen(false);
     setCustomerToMessage(null);
+  };
+
+  const handleUpdateCustomer = async (id: string, updates: Partial<Customer>) => {
+    await updateCustomer(id, updates);
+    // Refreshing selectedCustomer if it matches
+    if (selectedCustomer && selectedCustomer.id === id) {
+       // Ideally fetch fresh data, but simpler here:
+       setSelectedCustomer(prev => prev ? ({...prev, ...updates}) : null);
+    }
   };
 
   const currentPreviewIndex = selectedCustomer 
@@ -254,6 +263,7 @@ const Dashboard: React.FC = () => {
               customer={selectedCustomer} 
               onClose={handleClosePreview}
               onNavigate={navigatePreview}
+              onUpdate={handleUpdateCustomer}
               currentIndex={currentPreviewIndex}
               totalCount={customers.length}
             />

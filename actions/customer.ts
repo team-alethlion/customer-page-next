@@ -30,10 +30,15 @@ export const createCustomerAction = async (newCustomerData: Partial<Customer>): 
     avgResponseTime: '-',
     totalResponseTime: '-',
     tickets: [],
-    activities: []
+    activities: [],
+    description: ''
   };
 
   return await customerService.addCustomer(newCustomer);
+};
+
+export const updateCustomerAction = async (id: string, updates: Partial<Customer>) => {
+  return await customerService.updateCustomer(id, updates);
 };
 
 export const deleteCustomersAction = async (ids: string[]) => {

@@ -43,6 +43,7 @@ export interface Customer {
   totalResponseTime: string;
   tickets: Ticket[];
   activities: Activity[];
+  description?: string;
 }
 
 export type SortField = 'name' | 'email' | 'dateCreated' | 'organization';

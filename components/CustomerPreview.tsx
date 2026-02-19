@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Customer } from '../types';
-import { X, HelpCircle, ChevronDown, Clock } from 'lucide-react';
+import { X, HelpCircle, ChevronDown, Clock, Save } from 'lucide-react';
 import Avatar from './ui/Avatar';
 import { useNavigate } from '../constants';
 
@@ -8,6 +8,7 @@ interface CustomerPreviewProps {
   customer: Customer | null;
   onClose: () => void;
   onNavigate: (direction: 'prev' | 'next') => void;
+  onUpdate?: (id: string, updates: Partial<Customer>) => void;
   currentIndex: number;
   totalCount: number;
 }
@@ -16,20 +17,47 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
   customer, 
   onClose, 
   onNavigate, 
+  onUpdate,
   currentIndex, 
   totalCount 
 }) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
+  const [isEditingDesc, setIsEditingDesc] = useState(false);
+  const [description, setDescription] = useState('');
 
   useEffect(() => {
     if (customer) {
-      // Focus management: when preview opens or changes, focus the close button for keyboard users
       closeButtonRef.current?.focus();
+      setDescription(customer.description || '');
     }
   }, [customer?.id]);
 
   if (!customer) return null;
+
+  const handleCall = () => {
+    window.open(`tel:${customer.phone}`, '_self');
+  };
+
+  const handleEmail = () => {
+    window.open(`mailto:${customer.email}`, '_self');
+  };
+
+  const handleSaveDescription = () => {
+    if (onUpdate) {
+      onUpdate(customer.id, { description });
+    }
+    setIsEditingDesc(false);
+  };
+
+  const getPriorityColor = (priority: string) => {
+     switch (priority) {
+      case 'High': return 'bg-red-400';
+      case 'Medium': return 'bg-yellow-400';
+      case 'Low': return 'bg-green-400';
+      default: return 'bg-gray-400';
+    }
+  };
 
   return (
     <div 
@@ -150,7 +178,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                     <dt className="text-gray-500">Phone Number</dt>
                     <dd>
                       <button 
-                        onClick={() => alert(`Calling ${customer.phone}...`)} 
+                        onClick={handleCall} 
                         aria-label={`Call ${customer.phone}`}
                         className="text-blue-500 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                       >
@@ -167,7 +195,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                     <dt className="text-gray-500">Email</dt>
                     <dd>
                       <button 
-                        onClick={() => alert(`Emailing ${customer.email}...`)} 
+                        onClick={handleEmail} 
                         aria-label={`Email ${customer.email}`}
                         className="text-blue-500 hover:underline text-right truncate max-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                       >
@@ -175,10 +203,48 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                       </button>
                     </dd>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex flex-col gap-2 col-span-2 mt-2">
                     <dt className="text-gray-500">Description</dt>
                     <dd>
-                      <button onClick={() => alert('Opening editor...')} className="text-gray-400 hover:text-gray-600 text-xs italic focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">Add Description</button>
+                      {isEditingDesc ? (
+                        <div className="space-y-2">
+                          <textarea 
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            className="w-full border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                            rows={3}
+                            placeholder="Add a description for this customer..."
+                          />
+                          <div className="flex justify-end gap-2">
+                            <button 
+                              onClick={() => { setIsEditingDesc(false); setDescription(customer.description || ''); }}
+                              className="text-xs px-2 py-1 text-gray-600 hover:bg-gray-100 rounded"
+                            >
+                              Cancel
+                            </button>
+                            <button 
+                              onClick={handleSaveDescription}
+                              className="text-xs px-2 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700 flex items-center gap-1"
+                            >
+                              <Save size={12} /> Save
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="group relative">
+                           {customer.description ? (
+                              <p className="text-gray-900 text-sm">{customer.description}</p>
+                           ) : (
+                              <p className="text-gray-400 text-sm italic">No description added.</p>
+                           )}
+                           <button 
+                            onClick={() => setIsEditingDesc(true)} 
+                            className="text-gray-400 hover:text-indigo-600 text-xs mt-1 hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded flex items-center gap-1"
+                           >
+                            {customer.description ? 'Edit Description' : 'Add Description'}
+                           </button>
+                        </div>
+                      )}
                     </dd>
                 </div>
             </dl>
@@ -191,37 +257,43 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                 <button onClick={() => navigate(`/customer/${customer.id}/tickets`)} className="text-xs text-gray-500 hover:text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">View More Tickets</button>
              </div>
 
-             {customer.totalTickets > 0 ? (
-               <div 
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') alert('Opening ticket TC-196...') }}
-                  className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:border-blue-300 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500" 
-                  onClick={() => alert('Opening ticket TC-196...')}
-                >
-                  <div className="flex justify-between items-start mb-2">
-                      <div className="flex items-center gap-2">
-                          <span className="font-bold text-gray-900">#TC-196</span>
-                          <span className="text-sm font-medium text-gray-700">Defective Item Received</span>
+             {customer.tickets.length > 0 ? (
+               <div className="space-y-3">
+                 {customer.tickets.slice(0, 2).map(ticket => (
+                    <div 
+                      key={ticket.id}
+                      role="button"
+                      tabIndex={0}
+                      className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:border-blue-300 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                      onClick={() => navigate(`/customer/${customer.id}/tickets`)}
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                          <div className="flex items-center gap-2">
+                              <span className="font-bold text-gray-900">#{ticket.id}</span>
+                              <span className="text-sm font-medium text-gray-700 truncate max-w-[200px]">{ticket.title}</span>
+                          </div>
+                          <span className={`text-white text-[10px] px-2 py-0.5 rounded-full font-medium ${ticket.status === 'Open' ? 'bg-blue-500' : 'bg-gray-500'}`}>
+                            {ticket.status}
+                          </span>
                       </div>
-                      <span className="bg-blue-500 text-white text-[10px] px-2 py-0.5 rounded-full font-medium">Open</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-100">
-                      <div>
-                           <p className="text-[10px] text-gray-500 mb-1">Ticket Type</p>
-                           <div className="flex items-center gap-1.5 text-xs font-medium text-gray-700">
-                              <HelpCircle size={12} className="text-gray-400" aria-hidden="true" />
-                              Question
-                           </div>
+                      <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-100">
+                          <div>
+                              <p className="text-[10px] text-gray-500 mb-1">Ticket Type</p>
+                              <div className="flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                                  <HelpCircle size={12} className="text-gray-400" aria-hidden="true" />
+                                  {ticket.type}
+                              </div>
+                          </div>
+                          <div>
+                              <p className="text-[10px] text-gray-500 mb-1">Priority</p>
+                              <div className="flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                                  <span className={`w-1.5 h-1.5 rounded-full ${getPriorityColor(ticket.priority)}`} aria-hidden="true"></span>
+                                  {ticket.priority}
+                              </div>
+                          </div>
                       </div>
-                       <div>
-                           <p className="text-[10px] text-gray-500 mb-1">Priority</p>
-                           <div className="flex items-center gap-1.5 text-xs font-medium text-gray-700">
-                               <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" aria-hidden="true"></span>
-                              Medium
-                           </div>
-                      </div>
-                  </div>
+                    </div>
+                 ))}
                </div>
              ) : (
                <div className="text-center py-4 bg-gray-50 rounded-lg border border-dashed border-gray-200 text-sm text-gray-400 italic">
@@ -234,22 +306,30 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         <section className="px-6 py-6 pb-12" aria-labelledby="activity-heading">
              <div className="flex items-center justify-between mb-4">
                 <h3 id="activity-heading" className="text-sm font-semibold text-gray-900">Activity</h3>
-                <button onClick={() => alert('Full activity log opening...')} className="text-xs text-gray-500 hover:text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">View More Activity</button>
+                <button onClick={() => navigate(`/customer/${customer.id}/activity`)} className="text-xs text-gray-500 hover:text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">View More Activity</button>
              </div>
 
-             <div className="relative border-l border-gray-200 ml-3 space-y-6">
-                 <div className="relative pl-6">
-                    <div className="absolute -left-2 top-0 bg-white p-0.5">
-                        <div className="w-3 h-3 rounded-full bg-green-500 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+             {customer.activities.length > 0 ? (
+               <div className="relative border-l border-gray-200 ml-3 space-y-6">
+                 {customer.activities.slice(0, 3).map((activity) => (
+                    <div key={activity.id} className="relative pl-6">
+                        <div className="absolute -left-2 top-0 bg-white p-0.5">
+                            <div className="w-3 h-3 rounded-full bg-green-500 flex items-center justify-center">
+                                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div className="text-sm">
+                            <p className="text-gray-900 font-medium">{activity.description}</p>
+                            <p className="text-xs text-gray-500 mt-1">{activity.timestamp}</p>
                         </div>
                     </div>
-                    <div className="text-sm">
-                        <p className="text-gray-900 font-medium"><span className="font-bold">{customer.name}</span> was added to contacts</p>
-                        <p className="text-xs text-gray-500 mt-1">Recently</p>
-                    </div>
-                 </div>
-             </div>
+                 ))}
+               </div>
+             ) : (
+                <div className="text-center py-4 text-gray-400 text-sm italic">
+                  No recent activity
+                </div>
+             )}
         </section>
       </div>
     </div>

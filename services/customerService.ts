@@ -33,6 +33,15 @@ class CustomerService {
     return customer;
   }
 
+  async updateCustomer(id: string, updates: Partial<Customer>): Promise<Customer | undefined> {
+    const index = this.customers.findIndex(c => c.id === id);
+    if (index !== -1) {
+      this.customers[index] = { ...this.customers[index], ...updates };
+      return this.customers[index];
+    }
+    return undefined;
+  }
+
   async deleteCustomers(ids: string[]): Promise<void> {
     this.customers = this.customers.filter(c => !ids.includes(c.id));
   }

@@ -6,6 +6,7 @@ import Layout from './components/Layout';
 const Dashboard = React.lazy(() => import('./Dashboard'));
 const CustomerDetailsPage = React.lazy(() => import('./CustomerDetailsPage'));
 const CustomerTicketsPage = React.lazy(() => import('./CustomerTicketsPage'));
+const CustomerActivityPage = React.lazy(() => import('./CustomerActivityPage'));
 
 const LoadingFallback = () => (
   <div className="h-screen w-full flex items-center justify-center bg-gray-50">
@@ -25,6 +26,7 @@ const App: React.FC = () => {
             <Route path="/" element={<Dashboard />} />
             <Route path="/customer/:id" element={<CustomerDetailsPage />} />
             <Route path="/customer/:id/tickets" element={<CustomerTicketsPage />} />
+            <Route path="/customer/:id/activity" element={<CustomerActivityPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
