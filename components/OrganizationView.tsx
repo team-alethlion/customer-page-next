@@ -1,6 +1,7 @@
 import React from 'react';
 import { Building2, Users, Ticket, ArrowRight } from 'lucide-react';
 import { fetchOrganizationSummariesAction } from '../actions/customer';
+import Avatar from './ui/Avatar';
 
 const OrganizationView: React.FC = () => {
   const summaries = fetchOrganizationSummariesAction();
@@ -12,9 +13,7 @@ const OrganizationView: React.FC = () => {
           <div key={org.name} className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col">
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center font-bold text-xl">
-                  {org.name.charAt(0)}
-                </div>
+                <Avatar src={org.customers[0]?.organization.logo} name={org.name} size="lg" shape="square" />
                 <div>
                   <h3 className="text-lg font-bold text-gray-900">{org.name}</h3>
                   <p className="text-sm text-gray-500">Corporate Account</p>
@@ -43,15 +42,16 @@ const OrganizationView: React.FC = () => {
             <div className="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
               <div className="flex -space-x-2">
                 {org.customers.slice(0, 3).map((c, i) => (
-                  <img 
+                  <Avatar 
                     key={c.id} 
                     src={c.avatar} 
-                    className="w-8 h-8 rounded-full border-2 border-white" 
-                    title={c.name}
+                    name={c.name} 
+                    size="sm" 
+                    className="border-2 border-white ring-0" 
                   />
                 ))}
                 {org.customerCount > 3 && (
-                  <div className="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-gray-500">
+                  <div className="w-8 h-8 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-gray-500 z-10">
                     +{org.customerCount - 3}
                   </div>
                 )}

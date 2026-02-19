@@ -3,6 +3,7 @@ import { Customer, SortField, SortOrder, ColumnId, AVAILABLE_COLUMNS } from '../
 import { Star, MoreHorizontal, ChevronUp, ChevronDown, UserCircle, Mail, Trash2, MessageSquare, MessageCircle } from 'lucide-react';
 import ActionMenu from './ActionMenu';
 import EmptyState from './EmptyState';
+import Avatar from './ui/Avatar';
 
 interface CustomerTableProps {
   customers: Customer[];
@@ -156,7 +157,7 @@ const CustomerTable: React.FC<CustomerTableProps> = ({
                 {visibleColumns.includes('name') && (
                   <td className="py-3 px-4 border-b border-gray-100">
                     <div className="flex items-center gap-3">
-                      <img src={customer.avatar} alt="" className="w-8 h-8 rounded-full object-cover shadow-sm border border-gray-100" />
+                      <Avatar src={customer.avatar} name={customer.name} size="sm" />
                       <span className="text-sm font-medium text-gray-900">{customer.name}</span>
                     </div>
                   </td>
@@ -183,9 +184,7 @@ const CustomerTable: React.FC<CustomerTableProps> = ({
                 {visibleColumns.includes('organization') && (
                   <td className="py-3 px-4 border-b border-gray-100">
                     <div className="flex items-center gap-2">
-                       <div className="w-5 h-5 bg-indigo-50 text-indigo-700 rounded-sm flex items-center justify-center text-[10px] font-bold border border-indigo-100 uppercase" aria-hidden="true">
-                           {customer.organization.name.charAt(0)}
-                       </div>
+                       <Avatar src={customer.organization.logo} name={customer.organization.name} size="xs" shape="square" />
                        <span className="text-sm text-gray-700 font-medium">{customer.organization.name}</span>
                     </div>
                   </td>

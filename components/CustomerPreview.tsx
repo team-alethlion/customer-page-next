@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Customer } from '../types';
 import { X, HelpCircle, ChevronDown, Clock } from 'lucide-react';
+import Avatar from './ui/Avatar';
+import { useNavigate } from '../constants';
 
 interface CustomerPreviewProps {
   customer: Customer | null;
@@ -18,6 +20,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
   totalCount 
 }) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (customer) {
@@ -62,7 +65,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         </div>
         <div className="flex items-center gap-3">
              <button 
-              onClick={() => alert('Feature coming soon: Full details page')}
+              onClick={() => navigate(`/customer/${customer.id}`)}
               className="px-3 py-1.5 text-xs font-medium border border-gray-300 rounded hover:bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
              >
                 View Full Details
@@ -82,7 +85,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         {/* Profile Header */}
         <div className="px-6 py-6">
            <div className="flex gap-4">
-              <img src={customer.avatar} alt="" className="w-16 h-16 rounded-md object-cover" />
+              <Avatar src={customer.avatar} name={customer.name} size="lg" shape="square" />
               <div>
                  <div className="flex items-center gap-2 mb-1">
                     <h2 className="text-xl font-bold text-gray-900">{customer.name}</h2>
@@ -96,9 +99,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                     </span>
                  </div>
                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <div className="w-4 h-4 bg-gray-200 rounded flex items-center justify-center text-[8px] font-bold" aria-hidden="true">
-                        {customer.organization.name.charAt(0)}
-                    </div>
+                    <Avatar src={customer.organization.logo} name={customer.organization.name} size="xs" shape="square" />
                     {customer.organization.name}
                  </div>
               </div>
@@ -187,7 +188,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         <section className="px-6 py-6 border-b border-gray-200" aria-labelledby="active-tickets-heading">
              <div className="flex items-center justify-between mb-4">
                 <h3 id="active-tickets-heading" className="text-sm font-semibold text-gray-900">Ticket Active</h3>
-                <button onClick={() => alert('Redirecting to ticket list...')} className="text-xs text-gray-500 hover:text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">View More Tickets</button>
+                <button onClick={() => navigate(`/customer/${customer.id}/tickets`)} className="text-xs text-gray-500 hover:text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded">View More Tickets</button>
              </div>
 
              {customer.totalTickets > 0 ? (

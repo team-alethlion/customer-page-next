@@ -24,6 +24,10 @@ class CustomerService {
     return result;
   }
 
+  async getCustomerById(id: string): Promise<Customer | undefined> {
+    return this.customers.find(c => c.id === id);
+  }
+
   async addCustomer(customer: Customer): Promise<Customer> {
     this.customers = [customer, ...this.customers];
     return customer;

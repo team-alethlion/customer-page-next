@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, ChevronDown } from 'lucide-react';
 import { Customer } from '../types';
+import ImageUpload from './ui/ImageUpload';
 
 interface AddCustomerModalProps {
   isOpen: boolean;
@@ -14,12 +15,21 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
     email: '',
     phone: '',
     organizationName: '',
+    avatar: null as string | null,
+    orgLogo: null as string | null,
   });
 
   // Reset form when opening
   useEffect(() => {
     if (isOpen) {
-      setFormData({ name: '', email: '', phone: '', organizationName: '' });
+      setFormData({ 
+        name: '', 
+        email: '', 
+        phone: '', 
+        organizationName: '',
+        avatar: null,
+        orgLogo: null
+      });
     }
   }, [isOpen]);
 
@@ -31,7 +41,11 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
-      organization: { name: formData.organizationName, logo: '' }
+      avatar: formData.avatar || undefined,
+      organization: { 
+        name: formData.organizationName, 
+        logo: formData.orgLogo || '' 
+      }
     });
   };
 
@@ -60,10 +74,16 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
 
         <div className="flex-1 overflow-y-auto">
           {/* Form Content */}
-          <form id="add-customer-form" onSubmit={handleSubmit} className="px-6 py-8 space-y-6">
+          <form id="add-customer-form" onSubmit={handleSubmit} className="px-6 py-8 space-y-8">
             <div className="space-y-4">
               <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Basic Information</h3>
               
+              <ImageUpload 
+                label="Profile Picture" 
+                onImageChange={(val) => setFormData({...formData, avatar: val})} 
+                placeholderName={formData.name}
+              />
+
               <div className="space-y-1.5">
                 <label className="block text-sm font-semibold text-gray-700">Full Name</label>
                 <input 
@@ -114,6 +134,12 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
                   onChange={(e) => setFormData({...formData, organizationName: e.target.value})}
                 />
               </div>
+
+              <ImageUpload 
+                label="Company Logo" 
+                onImageChange={(val) => setFormData({...formData, orgLogo: val})} 
+                placeholderName={formData.organizationName}
+              />
             </div>
 
             <div className="pt-6 border-t border-gray-100 space-y-4">

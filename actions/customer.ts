@@ -5,6 +5,10 @@ export const fetchCustomersAction = async (filters: FilterState, sortField: Sort
   return await customerService.getCustomers(filters, { field: sortField, order: sortOrder });
 };
 
+export const fetchCustomerByIdAction = async (id: string) => {
+  return await customerService.getCustomerById(id);
+};
+
 export const createCustomerAction = async (newCustomerData: Partial<Customer>): Promise<Customer> => {
   const newCustomer: Customer = {
     id: Math.random().toString(36).substr(2, 9),
