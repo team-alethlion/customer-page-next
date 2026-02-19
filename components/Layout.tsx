@@ -12,17 +12,20 @@ const Layout: React.FC = () => {
   const getActiveItem = () => {
     const path = location.pathname;
     if (path === '/' || path.startsWith('/customer')) return 'Customer';
-    // Add other mappings as needed
+    if (path.startsWith('/tickets')) return 'Ticket';
     return 'Dashboard';
   };
 
   const handleItemClick = (label: string) => {
-    // Simple navigation logic
-    if (label === 'Dashboard' || label === 'Customer') {
+    if (label === 'Dashboard') {
       navigate('/');
+    } else if (label === 'Customer') {
+      navigate('/');
+    } else if (label === 'Ticket') {
+      navigate('/tickets');
     }
+    
     setIsSidebarOpen(false);
-    // Future: Add other routes here
   };
 
   return (

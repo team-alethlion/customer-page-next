@@ -3,18 +3,29 @@ import { Search, Filter, ChevronDown, Ticket as TicketIcon } from 'lucide-react'
 import { Ticket } from '../../types';
 import Avatar from '../ui/Avatar';
 
+// Extended type to optionally include customer info for the global view
+export type TicketWithCustomer = Ticket & { 
+  customer?: { 
+    id: string; 
+    name: string; 
+    avatar: string; 
+  } 
+};
+
 interface TicketListProps {
-  tickets: Ticket[];
-  onTicketClick: (ticket: Ticket) => void;
+  tickets: TicketWithCustomer[];
+  onTicketClick: (ticket: TicketWithCustomer) => void;
+  showCustomer?: boolean;
 }
 
-const TicketList: React.FC<TicketListProps> = ({ tickets, onTicketClick }) => {
+const TicketList: React.FC<TicketListProps> = ({ tickets, onTicketClick, showCustomer = false }) => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('All');
 
   const filteredTickets = tickets.filter(ticket => {
     const matchesSearch = ticket.title.toLowerCase().includes(search.toLowerCase()) || 
-                          ticket.id.toLowerCase().includes(search.toLowerCase());
+                          ticket.id.toLowerCase().includes(search.toLowerCase()) ||
+                          (showCustomer && ticket.customer?.name.toLowerCase().includes(search.toLowerCase()));
     const matchesStatus = statusFilter === 'All' || ticket.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
@@ -45,7 +56,7 @@ const TicketList: React.FC<TicketListProps> = ({ tickets, onTicketClick }) => {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
           <input 
             type="text" 
-            placeholder="Search tickets by ID or title..." 
+            placeholder={showCustomer ? "Search by ID, title or customer..." : "Search tickets by ID or title..."}
             className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -79,6 +90,9 @@ const TicketList: React.FC<TicketListProps> = ({ tickets, onTicketClick }) => {
           <thead className="bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
             <tr>
               <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Ticket ID</th>
+              {showCustomer && (
+                <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Customer</th>
+              )}
               <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Subject</th>
               <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
               <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Priority</th>
@@ -93,6 +107,18 @@ const TicketList: React.FC<TicketListProps> = ({ tickets, onTicketClick }) => {
                   <td className="px-6 py-4">
                     <span className="font-mono text-sm font-medium text-gray-900 dark:text-white">{ticket.id}</span>
                   </td>
+                  {showCustomer && (
+                    <td className="px-6 py-4">
+                      {ticket.customer ? (
+                        <div className="flex items-center gap-2">
+                          <Avatar name={ticket.customer.name} src={ticket.customer.avatar} size="xs" />
+                          <span className="text-sm font-medium text-gray-900 dark:text-white">{ticket.customer.name}</span>
+                        </div>
+                      ) : (
+                        <span className="text-sm text-gray-400">-</span>
+                      )}
+                    </td>
+                  )}
                   <td className="px-6 py-4">
                     <div className="flex flex-col">
                       <span className="text-sm font-medium text-gray-900 dark:text-white">{ticket.title}</span>
@@ -123,7 +149,7 @@ const TicketList: React.FC<TicketListProps> = ({ tickets, onTicketClick }) => {
               ))
             ) : (
               <tr>
-                <td colSpan={6} className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                <td colSpan={showCustomer ? 7 : 6} className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
                   <TicketIcon size={32} className="mx-auto text-gray-300 dark:text-gray-600 mb-3" />
                   <p>No tickets found matching your criteria.</p>
                 </td>
