@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from './constants';
 import Layout from './components/Layout';
 
@@ -9,15 +9,24 @@ const CustomerTicketsPage = React.lazy(() => import('./CustomerTicketsPage'));
 const CustomerActivityPage = React.lazy(() => import('./CustomerActivityPage'));
 
 const LoadingFallback = () => (
-  <div className="h-screen w-full flex items-center justify-center bg-gray-50">
+  <div className="h-screen w-full flex items-center justify-center bg-gray-50 dark:bg-gray-900">
     <div className="flex flex-col items-center gap-4">
       <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-      <p className="text-gray-500 font-medium animate-pulse">Loading KirriDesk...</p>
+      <p className="text-gray-500 dark:text-gray-400 font-medium animate-pulse">Loading KirriDesk...</p>
     </div>
   </div>
 );
 
 const App: React.FC = () => {
+  useEffect(() => {
+    // Check local storage or system preference on load
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
+
   return (
     <Router>
       <Suspense fallback={<LoadingFallback />}>

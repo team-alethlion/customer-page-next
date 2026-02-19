@@ -55,7 +55,7 @@ const CustomerTicketsPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center h-screen bg-gray-50">
+      <div className="flex-1 flex items-center justify-center h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
       </div>
     );
@@ -63,9 +63,9 @@ const CustomerTicketsPage: React.FC = () => {
 
   if (!customer) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center h-screen bg-gray-50">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Customer Not Found</h2>
-        <button onClick={() => navigate('/')} className="text-indigo-600 hover:text-indigo-800 font-medium">
+      <div className="flex-1 flex flex-col items-center justify-center h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Customer Not Found</h2>
+        <button onClick={() => navigate('/')} className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium transition-colors">
           Back to Dashboard
         </button>
       </div>
@@ -73,22 +73,22 @@ const CustomerTicketsPage: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col h-full bg-gray-50 relative">
+    <div className="flex flex-col h-full bg-gray-50 dark:bg-gray-900 relative transition-colors">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-10 transition-colors">
         <div className="flex items-center gap-4">
           <button 
             onClick={() => navigate(`/customer/${customer.id}`)}
-            className="p-2 hover:bg-gray-100 rounded-full text-gray-500 transition-colors"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full text-gray-500 dark:text-gray-400 transition-colors"
           >
             <ArrowLeft size={20} />
           </button>
           <div className="flex flex-col">
-            <h1 className="text-xl font-bold text-gray-900">Tickets</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500 hidden sm:flex">
-                <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate('/')}>Customer</span>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Tickets</h1>
+            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hidden sm:flex">
+                <span className="cursor-pointer hover:text-gray-900 dark:hover:text-white" onClick={() => navigate('/')}>Customer</span>
                 <span>/</span>
-                <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate(`/customer/${customer.id}`)}>{customer.name}</span>
+                <span className="cursor-pointer hover:text-gray-900 dark:hover:text-white" onClick={() => navigate(`/customer/${customer.id}`)}>{customer.name}</span>
                 <span>/</span>
                 <span>Tickets</span>
             </div>

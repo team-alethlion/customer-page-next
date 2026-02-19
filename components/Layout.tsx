@@ -26,7 +26,7 @@ const Layout: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-full bg-gray-50 overflow-hidden font-sans">
+    <div className="flex h-screen w-full bg-gray-50 dark:bg-gray-900 overflow-hidden font-sans transition-colors duration-200">
       <Sidebar 
         activeItem={getActiveItem()} 
         onItemClick={handleItemClick} 
@@ -36,14 +36,14 @@ const Layout: React.FC = () => {
       
       <div className="flex flex-col flex-1 h-screen overflow-hidden relative">
         {/* Mobile Header */}
-        <div className="md:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between flex-shrink-0 z-10">
+        <div className="md:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between flex-shrink-0 z-10 transition-colors duration-200">
           <button 
             onClick={() => setIsSidebarOpen(true)}
-            className="p-1 -ml-1 text-gray-600 hover:bg-gray-100 rounded-md"
+            className="p-1 -ml-1 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
           >
             <Menu size={24} />
           </button>
-          <span className="font-bold text-gray-800">KirriDesk</span>
+          <span className="font-bold text-gray-800 dark:text-gray-100">KirriDesk</span>
           <div className="w-8" /> {/* Spacer for centering */}
         </div>
 

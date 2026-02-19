@@ -58,15 +58,15 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
       />
       
       {/* Side Panel Drawer */}
-      <div className="relative w-full md:w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 animate-slide-in-right">
+      <div className="relative w-full md:w-[600px] bg-white dark:bg-gray-800 h-full shadow-2xl flex flex-col border-l border-gray-200 dark:border-gray-700 animate-slide-in-right transition-colors">
         
         {/* Header - Matching Preview Style */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-gray-900">Add New Customer</span>
+            <span className="font-semibold text-gray-900 dark:text-white">Add New Customer</span>
           </div>
           <div className="flex items-center gap-3">
-             <button onClick={onClose} className="text-gray-400 hover:text-gray-600 p-1 hover:bg-gray-100 rounded-md transition-colors">
+             <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition-colors">
                 <X size={20} />
              </button>
           </div>
@@ -76,7 +76,7 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
           {/* Form Content */}
           <form id="add-customer-form" onSubmit={handleSubmit} className="px-6 py-8 space-y-8">
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Basic Information</h3>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider">Basic Information</h3>
               
               <ImageUpload 
                 label="Profile Picture" 
@@ -85,51 +85,51 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
               />
 
               <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-gray-700">Full Name</label>
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">Full Name</label>
                 <input 
                   type="text" 
                   required
                   placeholder="e.g. Jane Doe"
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 dark:bg-gray-700 dark:text-white focus:bg-white dark:focus:bg-gray-600 placeholder-gray-400 dark:placeholder-gray-500"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
                 />
               </div>
               
               <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-gray-700">Email Address</label>
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">Email Address</label>
                 <input 
                   type="email" 
                   required
                   placeholder="e.g. jane@company.com"
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 dark:bg-gray-700 dark:text-white focus:bg-white dark:focus:bg-gray-600 placeholder-gray-400 dark:placeholder-gray-500"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
                 />
               </div>
               
                <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-gray-700">Phone Number</label>
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">Phone Number</label>
                 <input 
                   type="tel" 
                   placeholder="e.g. (555) 123-4567"
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 dark:bg-gray-700 dark:text-white focus:bg-white dark:focus:bg-gray-600 placeholder-gray-400 dark:placeholder-gray-500"
                   value={formData.phone}
                   onChange={(e) => setFormData({...formData, phone: e.target.value})}
                 />
               </div>
             </div>
 
-            <div className="pt-6 border-t border-gray-100 space-y-4">
-              <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Company Details</h3>
+            <div className="pt-6 border-t border-gray-100 dark:border-gray-700 space-y-4">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider">Company Details</h3>
               
               <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-gray-700">Organization Name</label>
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">Organization Name</label>
                 <input 
                   type="text" 
                   required
                   placeholder="e.g. Acme Inc."
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 focus:bg-white"
+                  className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all bg-gray-50 dark:bg-gray-700 dark:text-white focus:bg-white dark:focus:bg-gray-600 placeholder-gray-400 dark:placeholder-gray-500"
                   value={formData.organizationName}
                   onChange={(e) => setFormData({...formData, organizationName: e.target.value})}
                 />
@@ -142,19 +142,19 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
               />
             </div>
 
-            <div className="pt-6 border-t border-gray-100 space-y-4">
-              <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Settings</h3>
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-100">
+            <div className="pt-6 border-t border-gray-100 dark:border-gray-700 space-y-4">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider">Settings</h3>
+              <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-100 dark:border-gray-700">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-indigo-900 text-white flex items-center justify-center font-bold text-xs">
                     FIK
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-gray-900">Assignee</p>
-                    <p className="text-[10px] text-gray-500">Fikri Studio</p>
+                    <p className="text-xs font-semibold text-gray-900 dark:text-white">Assignee</p>
+                    <p className="text-[10px] text-gray-500 dark:text-gray-400">Fikri Studio</p>
                   </div>
                 </div>
-                <button type="button" className="text-gray-400 hover:text-gray-600">
+                <button type="button" className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
                   <ChevronDown size={16} />
                 </button>
               </div>
@@ -163,11 +163,11 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
         </div>
 
         {/* Footer Actions */}
-        <div className="p-6 border-t border-gray-200 bg-gray-50 flex justify-end gap-3">
+        <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex justify-end gap-3">
           <button 
             type="button" 
             onClick={onClose}
-            className="px-6 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 rounded-lg shadow-sm transition-all"
+            className="px-6 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg shadow-sm transition-all"
           >
             Cancel
           </button>

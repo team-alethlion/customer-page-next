@@ -37,17 +37,17 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
   onToggleColumn
 }) => {
   return (
-    <div className="px-4 md:px-8 py-5 border-b border-gray-200 bg-white">
+    <div className="px-4 md:px-8 py-5 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 transition-colors duration-200">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Customer</h1>
-          <p className="text-sm text-gray-500">{totalCount} Customer</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Customer</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{totalCount} Customer</p>
         </div>
         <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
             {selectedCount > 0 && (
               <button 
                 onClick={onBulkEdit}
-                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-all border border-indigo-100 animate-in fade-in slide-in-from-right-2"
+                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-md transition-all border border-indigo-100 dark:border-indigo-800 animate-in fade-in slide-in-from-right-2"
               >
                 <Edit3 size={16} />
                 Bulk Edit ({selectedCount})
@@ -57,7 +57,7 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
             <ActionMenu 
               title={selectedCount > 0 ? `Selected (${selectedCount})` : 'Bulk Actions'}
               trigger={
-                <button className={`p-2 rounded-md transition-colors ${selectedCount > 0 ? 'text-indigo-600 bg-indigo-50' : 'text-gray-500 hover:bg-gray-100'}`}>
+                <button className={`p-2 rounded-md transition-colors ${selectedCount > 0 ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
                   <MoreHorizontal size={20} />
                 </button>
               }
@@ -69,10 +69,10 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
               ]}
             />
 
-            <div className="flex items-center bg-green-500 text-white rounded-md overflow-hidden shadow-sm">
+            <div className="flex items-center bg-green-500 text-white rounded-md overflow-hidden shadow-sm hover:bg-green-600 transition-colors">
                 <button 
                   onClick={onAddCustomer}
-                  className="px-4 py-2 text-sm font-medium hover:bg-green-600 transition-colors whitespace-nowrap"
+                  className="px-4 py-2 text-sm font-medium whitespace-nowrap"
                 >
                     Add customer
                 </button>
@@ -104,7 +104,7 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
               placeholder="Search by name or email" 
               value={filters.search}
               onChange={(e) => onFilterChange('search', e.target.value)}
-              className="w-full pl-10 pr-12 py-2 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-50 transition-all"
+              className="w-full pl-10 pr-12 py-2 border border-gray-200 dark:border-gray-700 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-gray-50 dark:bg-gray-700 dark:text-white transition-all placeholder-gray-400"
             />
           </div>
 
@@ -119,16 +119,16 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
         <div className="flex items-center gap-3 self-end lg:self-auto">
              <ColumnManager visibleColumns={visibleColumns} onToggleColumn={onToggleColumn} />
              
-             <div className="flex items-center bg-gray-100 rounded-md p-1 border border-gray-200">
+             <div className="flex items-center bg-gray-100 dark:bg-gray-700 rounded-md p-1 border border-gray-200 dark:border-gray-600">
                 <button 
                   onClick={() => onViewChange('Customer List')}
-                  className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Customer List' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+                  className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Customer List' ? 'bg-white dark:bg-gray-600 shadow-sm text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
                 >
                     List
                 </button>
                 <button 
                   onClick={() => onViewChange('Organization')}
-                  className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Organization' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+                  className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Organization' ? 'bg-white dark:bg-gray-600 shadow-sm text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
                 >
                     Org
                 </button>

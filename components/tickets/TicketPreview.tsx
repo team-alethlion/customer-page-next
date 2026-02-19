@@ -66,7 +66,6 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
         type: formData.type as any,
         assignedTo: formData.assignedTo
       });
-      // We don't close the modal, allowing the user to see the result or continue working
     }
   };
 
@@ -77,32 +76,23 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Open': return 'text-blue-600 bg-blue-50 border-blue-100';
-      case 'Closed': return 'text-gray-600 bg-gray-50 border-gray-100';
-      case 'Pending': return 'text-yellow-600 bg-yellow-50 border-yellow-100';
-      default: return 'text-gray-600 bg-gray-50';
-    }
-  };
-
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'High': return 'text-red-600 bg-red-50';
-      case 'Medium': return 'text-yellow-600 bg-yellow-50';
-      case 'Low': return 'text-green-600 bg-green-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'Open': return 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 border-blue-100 dark:border-blue-800';
+      case 'Closed': return 'text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50 border-gray-100 dark:border-gray-600';
+      case 'Pending': return 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-900/30 border-yellow-100 dark:border-yellow-800';
+      default: return 'text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50';
     }
   };
 
   return (
     <div 
-      className="w-full md:w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200"
+      className="w-full md:w-[600px] bg-white dark:bg-gray-800 h-full shadow-2xl flex flex-col border-l border-gray-200 dark:border-gray-700 transition-colors"
       role="dialog"
       aria-label={`Manage Ticket ${ticket.id}`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 flex-shrink-0">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-sm font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded">
+          <span className="font-mono text-sm font-bold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
             {ticket.id}
           </span>
           <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${getStatusColor(ticket.status)}`}>
@@ -111,7 +101,7 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
         </div>
         <button 
           onClick={onClose} 
-          className="text-gray-400 hover:text-gray-600 p-1 hover:bg-gray-100 rounded transition-colors"
+          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
         >
           <X size={20} />
         </button>
@@ -119,11 +109,11 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
 
       <div className="flex-1 overflow-y-auto">
         {/* Title Area */}
-        <div className="px-6 py-6 border-b border-gray-100">
-          <h2 className="text-xl font-bold text-gray-900 leading-tight mb-2">{ticket.title}</h2>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+        <div className="px-6 py-6 border-b border-gray-100 dark:border-gray-700">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white leading-tight mb-2">{ticket.title}</h2>
+          <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
             <span>Requested by</span>
-            <div className="flex items-center gap-1.5 font-medium text-gray-900">
+            <div className="flex items-center gap-1.5 font-medium text-gray-900 dark:text-white">
               <Avatar name={customer.name} src={customer.avatar} size="xs" />
               {customer.name}
             </div>
@@ -132,16 +122,16 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
         </div>
 
         {/* Controls Grid */}
-        <div className="px-6 py-6 grid grid-cols-1 sm:grid-cols-2 gap-6 border-b border-gray-100">
+        <div className="px-6 py-6 grid grid-cols-1 sm:grid-cols-2 gap-6 border-b border-gray-100 dark:border-gray-700">
           {/* Status */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               <CheckCircle size={14} /> Status
             </label>
             <select 
               value={formData.status} 
               onChange={(e) => handleMetadataChange('status', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white"
+              className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             >
               <option value="Open">Open</option>
               <option value="Pending">Pending</option>
@@ -151,13 +141,13 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
 
           {/* Priority */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               <AlertCircle size={14} /> Priority
             </label>
             <select 
               value={formData.priority} 
               onChange={(e) => handleMetadataChange('priority', e.target.value)}
-              className={`w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white`}
+              className={`w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white`}
             >
               <option value="Low">Low</option>
               <option value="Medium">Medium</option>
@@ -167,13 +157,13 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
 
           {/* Type */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               <Tag size={14} /> Type
             </label>
             <select 
               value={formData.type} 
               onChange={(e) => handleMetadataChange('type', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white"
+              className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             >
               <option value="Question">Question</option>
               <option value="Bug">Bug</option>
@@ -183,13 +173,13 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
 
           {/* Assignee */}
           <div className="space-y-1.5">
-            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               <User size={14} /> Assignee
             </label>
             <select 
               value={formData.assignedTo} 
               onChange={(e) => handleMetadataChange('assignedTo', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white"
+              className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             >
               <option value="Fikri Studio">Fikri Studio</option>
               <option value="Bagus Fikri">Bagus Fikri</option>
@@ -201,11 +191,11 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
         {/* Description */}
         <div className="px-6 py-6">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-bold text-gray-900">Description</h3>
+            <h3 className="text-sm font-bold text-gray-900 dark:text-white">Description</h3>
             {!isEditingDesc && (
               <button 
                 onClick={() => setIsEditingDesc(true)}
-                className="text-xs text-indigo-600 hover:text-indigo-800 font-medium hover:underline"
+                className="text-xs text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium hover:underline"
               >
                 Edit
               </button>
@@ -217,14 +207,14 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[150px]"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[150px] bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
                 placeholder="Add a detailed description for this ticket..."
                 autoFocus
               />
               <div className="flex justify-end gap-2">
                 <button 
                   onClick={() => { setIsEditingDesc(false); setDescription(ticket.description || ''); }}
-                  className="px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100 rounded border border-gray-300"
+                  className="px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded border border-gray-300 dark:border-gray-600"
                 >
                   Cancel
                 </button>
@@ -238,35 +228,35 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
             </div>
           ) : (
             <div 
-              className="prose prose-sm text-gray-600 bg-gray-50 p-4 rounded-lg border border-gray-100 cursor-pointer hover:border-indigo-200 transition-colors"
+              className="prose prose-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700/30 p-4 rounded-lg border border-gray-100 dark:border-gray-700/50 cursor-pointer hover:border-indigo-200 dark:hover:border-indigo-800 transition-colors"
               onClick={() => setIsEditingDesc(true)}
             >
               {ticket.description ? (
                 <p className="whitespace-pre-wrap">{ticket.description}</p>
               ) : (
-                <p className="text-gray-400 italic">No description provided. Click to add one.</p>
+                <p className="text-gray-400 dark:text-gray-500 italic">No description provided. Click to add one.</p>
               )}
             </div>
           )}
         </div>
 
         {/* Activity / Metadata Placeholder */}
-        <div className="px-6 py-6 border-t border-gray-100 bg-gray-50/50">
-          <h3 className="text-sm font-bold text-gray-900 mb-4">Internal Info</h3>
+        <div className="px-6 py-6 border-t border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50">
+          <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-4">Internal Info</h3>
           <div className="space-y-4">
-            <div className="flex items-start gap-4 text-sm text-gray-500">
-              <Calendar size={16} className="mt-0.5 text-gray-400" />
+            <div className="flex items-start gap-4 text-sm text-gray-500 dark:text-gray-400">
+              <Calendar size={16} className="mt-0.5 text-gray-400 dark:text-gray-500" />
               <div>
-                  <p>Created on <span className="font-medium text-gray-900">{ticket.requestDate}</span></p>
-                  <p className="mt-1 text-xs">SLA Target: <span className="text-orange-600 font-medium">24 Hours</span></p>
+                  <p>Created on <span className="font-medium text-gray-900 dark:text-white">{ticket.requestDate}</span></p>
+                  <p className="mt-1 text-xs">SLA Target: <span className="text-orange-600 dark:text-orange-400 font-medium">24 Hours</span></p>
               </div>
             </div>
 
             {ticket.lastUpdated && (
-              <div className="flex items-start gap-4 text-sm text-gray-500">
-                <RotateCw size={16} className="mt-0.5 text-gray-400" />
+              <div className="flex items-start gap-4 text-sm text-gray-500 dark:text-gray-400">
+                <RotateCw size={16} className="mt-0.5 text-gray-400 dark:text-gray-500" />
                 <div>
-                  <p>Last updated on <span className="font-medium text-gray-900">{ticket.lastUpdated}</span></p>
+                  <p>Last updated on <span className="font-medium text-gray-900 dark:text-white">{ticket.lastUpdated}</span></p>
                 </div>
               </div>
             )}
@@ -275,14 +265,14 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
       </div>
 
       {/* Footer Actions */}
-      <div className="p-6 border-t border-gray-200 bg-gray-50 flex justify-between items-center flex-shrink-0">
-        <span className="text-xs text-gray-500">
+      <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex justify-between items-center flex-shrink-0">
+        <span className="text-xs text-gray-500 dark:text-gray-400">
           {hasChanges ? 'Unsaved changes' : 'All changes saved'}
         </span>
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 rounded-lg transition-all"
+            className="px-4 py-2 text-sm font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all"
           >
             Close
           </button>
@@ -291,8 +281,8 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
             disabled={!hasChanges}
             className={`flex items-center gap-2 px-6 py-2 text-sm font-semibold text-white rounded-lg shadow-sm transition-all
               ${hasChanges 
-                ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200' 
-                : 'bg-gray-300 cursor-not-allowed'}
+                ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200 dark:shadow-none' 
+                : 'bg-gray-300 dark:bg-gray-700 cursor-not-allowed'}
             `}
           >
             <Save size={16} />

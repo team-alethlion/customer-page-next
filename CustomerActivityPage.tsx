@@ -27,7 +27,7 @@ const CustomerActivityPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center h-screen bg-gray-50">
+      <div className="flex-1 flex items-center justify-center h-screen bg-gray-50 dark:bg-gray-900">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
       </div>
     );
@@ -35,9 +35,9 @@ const CustomerActivityPage: React.FC = () => {
 
   if (!customer) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center h-screen bg-gray-50">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Customer Not Found</h2>
-        <button onClick={() => navigate('/')} className="text-indigo-600 hover:text-indigo-800 font-medium">
+      <div className="flex-1 flex flex-col items-center justify-center h-screen bg-gray-50 dark:bg-gray-900">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Customer Not Found</h2>
+        <button onClick={() => navigate('/')} className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium">
           Back to Dashboard
         </button>
       </div>
@@ -63,12 +63,12 @@ const CustomerActivityPage: React.FC = () => {
 
   const getActivityColor = (type: string) => {
     switch (type) {
-      case 'call': return 'bg-green-100 text-green-600 ring-green-50';
-      case 'email': return 'bg-blue-100 text-blue-600 ring-blue-50';
-      case 'added_contact': return 'bg-purple-100 text-purple-600 ring-purple-50';
-      case 'created_by': return 'bg-gray-100 text-gray-600 ring-gray-50';
-      case 'ticket_update': return 'bg-orange-100 text-orange-600 ring-orange-50';
-      default: return 'bg-indigo-100 text-indigo-600 ring-indigo-50';
+      case 'call': return 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 ring-green-50 dark:ring-green-900/50';
+      case 'email': return 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 ring-blue-50 dark:ring-blue-900/50';
+      case 'added_contact': return 'bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 ring-purple-50 dark:ring-purple-900/50';
+      case 'created_by': return 'bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-400 ring-gray-50 dark:ring-gray-700/30';
+      case 'ticket_update': return 'bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 ring-orange-50 dark:ring-orange-900/50';
+      default: return 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 ring-indigo-50 dark:ring-indigo-900/50';
     }
   };
 
@@ -84,22 +84,22 @@ const CustomerActivityPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-50">
+    <div className="flex flex-col h-full bg-gray-50 dark:bg-gray-900 transition-colors">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-10 transition-colors">
         <div className="flex items-center gap-4">
           <button 
             onClick={() => navigate(`/customer/${customer.id}`)}
-            className="p-2 hover:bg-gray-100 rounded-full text-gray-500 transition-colors"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full text-gray-500 dark:text-gray-400 transition-colors"
           >
             <ArrowLeft size={20} />
           </button>
           <div className="flex flex-col">
-            <h1 className="text-xl font-bold text-gray-900">Activity History</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500 hidden sm:flex">
-                <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate('/')}>Customer</span>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Activity History</h1>
+            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hidden sm:flex">
+                <span className="cursor-pointer hover:text-gray-900 dark:hover:text-white" onClick={() => navigate('/')}>Customer</span>
                 <span>/</span>
-                <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate(`/customer/${customer.id}`)}>{customer.name}</span>
+                <span className="cursor-pointer hover:text-gray-900 dark:hover:text-white" onClick={() => navigate(`/customer/${customer.id}`)}>{customer.name}</span>
                 <span>/</span>
                 <span>Activity</span>
             </div>
@@ -112,33 +112,33 @@ const CustomerActivityPage: React.FC = () => {
         <div className="max-w-4xl mx-auto space-y-6">
           
           {/* Filters */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 transition-colors">
              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="relative w-full md:flex-1">
                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                    <input 
                       type="text" 
                       placeholder="Search activity description..." 
-                      className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                    />
                 </div>
                 <div className="flex items-center gap-2 w-full md:w-auto">
                    <div className="relative group w-full md:w-auto">
-                       <button className="flex items-center justify-between md:justify-start w-full md:w-auto gap-2 px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+                       <button className="flex items-center justify-between md:justify-start w-full md:w-auto gap-2 px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 bg-white dark:bg-gray-800">
                            <div className="flex items-center gap-2">
                                <Filter size={16} />
                                <span>Type: {typeFilter === 'All' ? 'All Activities' : getTypeLabel(typeFilter)}</span>
                            </div>
                            <ChevronDown size={14} />
                        </button>
-                       <div className="absolute right-0 top-full mt-1 w-full md:w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden group-hover:block z-20">
+                       <div className="absolute right-0 top-full mt-1 w-full md:w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg hidden group-hover:block z-20">
                           {['All', 'added_contact', 'call', 'email', 'created_by', 'ticket_update'].map(type => (
                               <button 
                                 key={type}
                                 onClick={() => setTypeFilter(type)}
-                                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 first:rounded-t-lg last:rounded-b-lg"
+                                className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 first:rounded-t-lg last:rounded-b-lg"
                               >
                                 {type === 'All' ? 'All Activities' : getTypeLabel(type)}
                               </button>
@@ -150,28 +150,28 @@ const CustomerActivityPage: React.FC = () => {
           </div>
 
           {/* Timeline */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:p-8 min-h-[400px]">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 md:p-8 min-h-[400px] transition-colors">
              {filteredActivities.length > 0 ? (
-                <div className="relative border-l-2 border-gray-100 ml-4 space-y-10">
+                <div className="relative border-l-2 border-gray-100 dark:border-gray-700 ml-4 space-y-10">
                    {filteredActivities.map((activity, index) => (
                       <div key={activity.id} className="relative pl-8 group">
                          {/* Timeline Dot with Icon */}
-                         <div className={`absolute -left-[17px] top-0 w-9 h-9 rounded-full border-4 border-white shadow-sm flex items-center justify-center transition-transform group-hover:scale-110 ${getActivityColor(activity.type)}`}>
+                         <div className={`absolute -left-[17px] top-0 w-9 h-9 rounded-full border-4 border-white dark:border-gray-800 shadow-sm flex items-center justify-center transition-transform group-hover:scale-110 ${getActivityColor(activity.type)}`}>
                             {getActivityIcon(activity.type)}
                          </div>
 
                          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                             <div>
-                               <p className="text-gray-900 font-medium text-base">{activity.description}</p>
-                               <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
+                               <p className="text-gray-900 dark:text-white font-medium text-base">{activity.description}</p>
+                               <div className="flex items-center gap-2 mt-1 text-sm text-gray-500 dark:text-gray-400">
                                   <span>{activity.user || 'System'}</span>
                                   <span>•</span>
-                                  <span className="bg-gray-100 px-2 py-0.5 rounded text-xs font-medium text-gray-600 uppercase tracking-wide">
+                                  <span className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wide">
                                     {getTypeLabel(activity.type)}
                                   </span>
-                               </div>
+                                </div>
                             </div>
-                            <div className="flex items-center gap-1.5 text-sm text-gray-400 whitespace-nowrap bg-gray-50 px-2 py-1 rounded w-fit">
+                            <div className="flex items-center gap-1.5 text-sm text-gray-400 whitespace-nowrap bg-gray-50 dark:bg-gray-700/50 px-2 py-1 rounded w-fit">
                                <Calendar size={14} />
                                {activity.timestamp}
                             </div>
@@ -181,14 +181,14 @@ const CustomerActivityPage: React.FC = () => {
                 </div>
              ) : (
                 <div className="flex flex-col items-center justify-center h-64 text-center">
-                   <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
-                      <Activity size={32} className="text-gray-300" />
+                   <div className="w-16 h-16 bg-gray-50 dark:bg-gray-700/50 rounded-full flex items-center justify-center mb-4">
+                      <Activity size={32} className="text-gray-300 dark:text-gray-500" />
                    </div>
-                   <h3 className="text-lg font-medium text-gray-900">No activities found</h3>
-                   <p className="text-gray-500 mt-1">Try adjusting your filters or search terms.</p>
+                   <h3 className="text-lg font-medium text-gray-900 dark:text-white">No activities found</h3>
+                   <p className="text-gray-500 dark:text-gray-400 mt-1">Try adjusting your filters or search terms.</p>
                    <button 
                      onClick={() => { setSearch(''); setTypeFilter('All'); }}
-                     className="mt-4 text-indigo-600 font-medium hover:text-indigo-800 text-sm"
+                     className="mt-4 text-indigo-600 dark:text-indigo-400 font-medium hover:text-indigo-800 dark:hover:text-indigo-300 text-sm"
                    >
                      Clear filters
                    </button>

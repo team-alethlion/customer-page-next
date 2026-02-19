@@ -36,9 +36,9 @@ const ActionMenu: React.FC<ActionMenuProps> = ({ trigger, options, align = 'righ
       </div>
 
       {isOpen && (
-        <div className={`absolute top-full mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl z-50 py-2 ${align === 'right' ? 'right-0' : 'left-0'}`}>
+        <div className={`absolute top-full mt-2 w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl z-50 py-2 ${align === 'right' ? 'right-0' : 'left-0'}`}>
           {title && (
-            <div className="px-4 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-50 mb-1">
+            <div className="px-4 py-2 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider border-b border-gray-50 dark:border-gray-700 mb-1">
               {title}
             </div>
           )}
@@ -53,11 +53,13 @@ const ActionMenu: React.FC<ActionMenuProps> = ({ trigger, options, align = 'righ
                 }
               }}
               className={`w-full flex items-center gap-3 px-4 py-2 text-sm transition-colors
-                ${option.variant === 'danger' ? 'text-red-600 hover:bg-red-50' : 'text-gray-700 hover:bg-gray-50'}
+                ${option.variant === 'danger' 
+                  ? 'text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20' 
+                  : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'}
                 ${option.disabled ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}
               `}
             >
-              {option.icon && <span className="text-gray-400">{option.icon}</span>}
+              {option.icon && <span className="text-gray-400 dark:text-gray-500">{option.icon}</span>}
               <span className="flex-1 text-left">{option.label}</span>
             </button>
           ))}
