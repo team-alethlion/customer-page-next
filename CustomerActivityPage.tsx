@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from './constants';
-import { ArrowLeft, Search, Filter, Activity, Phone, Mail, UserPlus, FileText, ChevronDown, Calendar, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Search, Filter, Activity, Phone, Mail, UserPlus, FileText, ChevronDown, Calendar, CheckCircle, RotateCw } from 'lucide-react';
 import { fetchCustomerByIdAction } from './actions/customer';
 import { Customer, Activity as ActivityType } from './types';
 import Avatar from './components/ui/Avatar';
@@ -56,6 +56,7 @@ const CustomerActivityPage: React.FC = () => {
       case 'email': return <Mail size={16} />;
       case 'added_contact': return <UserPlus size={16} />;
       case 'created_by': return <FileText size={16} />;
+      case 'ticket_update': return <RotateCw size={16} />;
       default: return <Activity size={16} />;
     }
   };
@@ -66,6 +67,7 @@ const CustomerActivityPage: React.FC = () => {
       case 'email': return 'bg-blue-100 text-blue-600 ring-blue-50';
       case 'added_contact': return 'bg-purple-100 text-purple-600 ring-purple-50';
       case 'created_by': return 'bg-gray-100 text-gray-600 ring-gray-50';
+      case 'ticket_update': return 'bg-orange-100 text-orange-600 ring-orange-50';
       default: return 'bg-indigo-100 text-indigo-600 ring-indigo-50';
     }
   };
@@ -76,6 +78,7 @@ const CustomerActivityPage: React.FC = () => {
       case 'created_by': return 'Creation';
       case 'call': return 'Call Log';
       case 'email': return 'Email';
+      case 'ticket_update': return 'Ticket Update';
       default: return type;
     }
   };
@@ -129,7 +132,7 @@ const CustomerActivityPage: React.FC = () => {
                            <ChevronDown size={14} />
                        </button>
                        <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden group-hover:block z-20">
-                          {['All', 'added_contact', 'call', 'email', 'created_by'].map(type => (
+                          {['All', 'added_contact', 'call', 'email', 'created_by', 'ticket_update'].map(type => (
                               <button 
                                 key={type}
                                 onClick={() => setTypeFilter(type)}

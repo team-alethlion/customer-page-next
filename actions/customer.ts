@@ -1,4 +1,4 @@
-import { Customer, FilterState, SortField, SortOrder } from '../types';
+import { Customer, FilterState, SortField, SortOrder, Ticket } from '../types';
 import { customerService } from '../services/customerService';
 
 export const fetchCustomersAction = async (filters: FilterState, sortField: SortField, sortOrder: SortOrder) => {
@@ -39,6 +39,14 @@ export const createCustomerAction = async (newCustomerData: Partial<Customer>): 
 
 export const updateCustomerAction = async (id: string, updates: Partial<Customer>) => {
   return await customerService.updateCustomer(id, updates);
+};
+
+export const addTicketAction = async (customerId: string, ticketData: Omit<Ticket, 'id' | 'requestDate'>) => {
+  return await customerService.addTicket(customerId, ticketData);
+};
+
+export const updateTicketAction = async (customerId: string, ticketId: string, updates: Partial<Ticket>) => {
+  return await customerService.updateTicket(customerId, ticketId, updates);
 };
 
 export const deleteCustomersAction = async (ids: string[]) => {

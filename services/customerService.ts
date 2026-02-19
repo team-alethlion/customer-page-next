@@ -1,4 +1,4 @@
-import { Customer, FilterState, SortField, SortOrder } from '../types';
+import { Customer, FilterState, SortField, SortOrder, Ticket, Activity } from '../types';
 import { filterCustomers, sortCustomers } from '../utils/customerLogic';
 import { INITIAL_CUSTOMERS } from '../data/customers';
 
@@ -38,6 +38,84 @@ class CustomerService {
     if (index !== -1) {
       this.customers[index] = { ...this.customers[index], ...updates };
       return this.customers[index];
+    }
+    return undefined;
+  }
+
+  async addTicket(customerId: string, ticketData: Omit<Ticket, 'id' | 'requestDate'>): Promise<Customer | undefined> {
+    const index = this.customers.findIndex(c => c.id === customerId);
+    if (index !== -1) {
+      const customer = this.customers[index];
+      
+      const newTicket: Ticket = {
+        id: `TC-${Math.floor(100 + Math.random() * 900)}`, // Generate ID like TC-192
+        requestDate: new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }) + ', ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+        description: '',
+        ...ticketData
+      };
+
+      const updatedCustomer = {
+        ...customer,
+        tickets: [newTicket, ...customer.tickets],
+        totalTickets: customer.totalTickets + 1,
+        // Increment overdue if priority is high as a simulation logic
+        overdueTickets: ticketData.priority === 'High' ? customer.overdueTickets + 1 : customer.overdueTickets
+      };
+
+      this.customers[index] = updatedCustomer;
+      return updatedCustomer;
+    }
+    return undefined;
+  }
+
+  async updateTicket(customerId: string, ticketId: string, updates: Partial<Ticket>): Promise<Customer | undefined> {
+    const customerIndex = this.customers.findIndex(c => c.id === customerId);
+    if (customerIndex !== -1) {
+      const customer = this.customers[customerIndex];
+      const ticketIndex = customer.tickets.findIndex(t => t.id === ticketId);
+      
+      if (ticketIndex !== -1) {
+        const oldTicket = customer.tickets[ticketIndex];
+        const timestamp = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) + ', ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        
+        // Generate Activity Description based on what changed
+        const changes: string[] = [];
+        if (updates.status && updates.status !== oldTicket.status) changes.push(`status to '${updates.status}'`);
+        if (updates.priority && updates.priority !== oldTicket.priority) changes.push(`priority to '${updates.priority}'`);
+        if (updates.assignedTo && updates.assignedTo !== oldTicket.assignedTo) changes.push(`assignee to '${updates.assignedTo}'`);
+        if (updates.type && updates.type !== oldTicket.type) changes.push(`type to '${updates.type}'`);
+        if (updates.description !== undefined && updates.description !== oldTicket.description) changes.push(`description`);
+        
+        let newActivities = [...customer.activities];
+        
+        if (changes.length > 0) {
+            const activity: Activity = {
+                id: Math.random().toString(36).substr(2, 9),
+                type: 'ticket_update',
+                description: `Ticket #${ticketId} updated: changed ${changes.join(', ')}`,
+                timestamp: timestamp,
+                user: 'Agent' // In a real app, this would be the logged-in user
+            };
+            newActivities = [activity, ...newActivities];
+        }
+
+        const updatedTickets = [...customer.tickets];
+        updatedTickets[ticketIndex] = { 
+            ...oldTicket, 
+            ...updates,
+            lastUpdated: timestamp
+        };
+        
+        const updatedCustomer = {
+            ...customer,
+            tickets: updatedTickets,
+            activities: newActivities,
+            latestUpdate: 'Just now'
+        };
+        
+        this.customers[customerIndex] = updatedCustomer;
+        return updatedCustomer;
+      }
     }
     return undefined;
   }

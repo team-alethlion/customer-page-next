@@ -1,16 +1,18 @@
 export interface Ticket {
   id: string;
   title: string;
+  description?: string;
   type: 'Question' | 'Bug' | 'Feature';
   priority: 'High' | 'Medium' | 'Low';
   assignedTo: string;
   requestDate: string;
   status: 'Open' | 'Closed' | 'Pending';
+  lastUpdated?: string;
 }
 
 export interface Activity {
   id: string;
-  type: 'added_contact' | 'created_by' | 'call' | 'email';
+  type: 'added_contact' | 'created_by' | 'call' | 'email' | 'ticket_update';
   description: string;
   timestamp: string;
   user?: string;
