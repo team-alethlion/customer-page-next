@@ -1,0 +1,155 @@
+{
+  "node": {
+    "000fe55adf965c9e39565a90893ea659ad715492b8": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "getMetadataAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "rsc"
+      },
+      "exportedName": "getMetadataAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "0027215df12d911b19e2fd82f0cf49d4b592f7eb52": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "fetchOrganizationSummariesAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "action-browser"
+      },
+      "exportedName": "fetchOrganizationSummariesAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "40c66299b590d74f6ba35ea66bd2b20eb6447ec0d3": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "fetchCustomerByIdAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "rsc"
+      },
+      "exportedName": "fetchCustomerByIdAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "40d4207df164a80616cc3fd25171937f7bdbf64376": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteCustomersAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "action-browser"
+      },
+      "exportedName": "deleteCustomersAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "40fa61726581c35267dab5a0997430c85d8b273184": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "createCustomerAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "action-browser"
+      },
+      "exportedName": "createCustomerAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "608803a100d37bd17a86885cb480b60eba79c70549": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "addTicketAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "rsc"
+      },
+      "exportedName": "addTicketAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "60b299685a3d00720d9ffb2391983321beb486c656": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "updateCustomerAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "action-browser"
+      },
+      "exportedName": "updateCustomerAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "60d43fd19848622b2f488eff7d6e95d215e8426cdb": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "bulkUpdateCustomersAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "action-browser"
+      },
+      "exportedName": "bulkUpdateCustomersAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "7021631e00e0146b546d8611f73edf19c1df0fc19c": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "updateTicketAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "rsc"
+      },
+      "exportedName": "updateTicketAction",
+      "filename": "src/actions/customer.ts"
+    },
+    "70aba1ebe87969c5a8a4adac13ef5da32deef5853a": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/actions/customer.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "fetchCustomersAction",
+          "filename": "src/actions/customer.ts"
+        }
+      },
+      "layer": {
+        "app/page": "rsc"
+      },
+      "exportedName": "fetchCustomersAction",
+      "filename": "src/actions/customer.ts"
+    }
+  },
+  "edge": {}
+}

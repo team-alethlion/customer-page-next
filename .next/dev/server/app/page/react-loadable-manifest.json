@@ -1,0 +1,51 @@
+{
+  "[project]/src/components/AddCustomerModal.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/AddCustomerModal.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_501fd6a8._.js",
+      "static/chunks/src_components_AddCustomerModal_tsx_d14f85fa._.js"
+    ]
+  },
+  "[project]/src/components/OrganizationView.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/OrganizationView.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_3c753094._.js",
+      "static/chunks/src_components_OrganizationView_tsx_d14f85fa._.js"
+    ]
+  },
+  "[project]/src/components/BulkEditModal.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/BulkEditModal.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_1f101a2a._.js",
+      "static/chunks/src_components_BulkEditModal_tsx_d14f85fa._.js"
+    ]
+  },
+  "[project]/src/components/ConfirmationModal.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/ConfirmationModal.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_342ce339._.js",
+      "static/chunks/src_components_ConfirmationModal_tsx_d14f85fa._.js"
+    ]
+  },
+  "[project]/src/components/SendSMSModal.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/SendSMSModal.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_c559f143._.js",
+      "static/chunks/src_components_SendSMSModal_tsx_d14f85fa._.js"
+    ]
+  },
+  "[project]/src/components/SendEmailModal.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/SendEmailModal.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_bf152a40._.js",
+      "static/chunks/src_components_SendEmailModal_tsx_d14f85fa._.js"
+    ]
+  },
+  "[project]/src/components/SendWhatsappModal.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/SendWhatsappModal.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/_336f5ce6._.js",
+      "static/chunks/src_components_SendWhatsappModal_tsx_d14f85fa._.js"
+    ]
+  }
+}
