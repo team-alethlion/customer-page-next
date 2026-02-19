@@ -53,12 +53,12 @@ const AddCustomerModal: React.FC<AddCustomerModalProps> = ({ isOpen, onClose, on
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-gray-900 bg-opacity-30 backdrop-blur-sm transition-opacity" 
+        className="fixed inset-0 bg-gray-900/50 bg-opacity-30 backdrop-blur-sm transition-opacity" 
         onClick={onClose}
       />
       
       {/* Side Panel Drawer */}
-      <div className="relative w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 animate-slide-in-right">
+      <div className="relative w-full md:w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 animate-slide-in-right">
         
         {/* Header - Matching Preview Style */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">

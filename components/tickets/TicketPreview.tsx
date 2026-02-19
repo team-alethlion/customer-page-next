@@ -95,7 +95,7 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
 
   return (
     <div 
-      className="w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200"
+      className="w-full md:w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200"
       role="dialog"
       aria-label={`Manage Ticket ${ticket.id}`}
     >
@@ -132,7 +132,7 @@ const TicketPreview: React.FC<TicketPreviewProps> = ({ ticket, customer, onClose
         </div>
 
         {/* Controls Grid */}
-        <div className="px-6 py-6 grid grid-cols-2 gap-6 border-b border-gray-100">
+        <div className="px-6 py-6 grid grid-cols-1 sm:grid-cols-2 gap-6 border-b border-gray-100">
           {/* Status */}
           <div className="space-y-1.5">
             <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">

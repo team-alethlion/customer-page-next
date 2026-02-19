@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet, useLocation, useNavigate } from '../constants';
 import Sidebar from './Sidebar';
+import { Menu } from 'lucide-react';
 
 const Layout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Determine active item based on current path
   const getActiveItem = () => {
@@ -19,13 +21,32 @@ const Layout: React.FC = () => {
     if (label === 'Dashboard' || label === 'Customer') {
       navigate('/');
     }
+    setIsSidebarOpen(false);
     // Future: Add other routes here
   };
 
   return (
     <div className="flex h-screen w-full bg-gray-50 overflow-hidden font-sans">
-      <Sidebar activeItem={getActiveItem()} onItemClick={handleItemClick} />
+      <Sidebar 
+        activeItem={getActiveItem()} 
+        onItemClick={handleItemClick} 
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
+      
       <div className="flex flex-col flex-1 h-screen overflow-hidden relative">
+        {/* Mobile Header */}
+        <div className="md:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between flex-shrink-0 z-10">
+          <button 
+            onClick={() => setIsSidebarOpen(true)}
+            className="p-1 -ml-1 text-gray-600 hover:bg-gray-100 rounded-md"
+          >
+            <Menu size={24} />
+          </button>
+          <span className="font-bold text-gray-800">KirriDesk</span>
+          <div className="w-8" /> {/* Spacer for centering */}
+        </div>
+
         <Outlet />
       </div>
     </div>

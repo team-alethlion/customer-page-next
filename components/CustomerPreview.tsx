@@ -64,7 +64,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
       role="dialog"
       aria-modal="false"
       aria-label={`Customer details for ${customer.name}`}
-      className="w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 transform transition-transform duration-300 ease-in-out"
+      className="w-full md:w-[600px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 transform transition-transform duration-300 ease-in-out"
     >
       
       {/* Header */}
@@ -94,7 +94,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         <div className="flex items-center gap-3">
              <button 
               onClick={() => navigate(`/customer/${customer.id}`)}
-              className="px-3 py-1.5 text-xs font-medium border border-gray-300 rounded hover:bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="hidden sm:block px-3 py-1.5 text-xs font-medium border border-gray-300 rounded hover:bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
              >
                 View Full Details
              </button>
@@ -115,7 +115,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
            <div className="flex gap-4">
               <Avatar src={customer.avatar} name={customer.name} size="lg" shape="square" />
               <div>
-                 <div className="flex items-center gap-2 mb-1">
+                 <div className="flex flex-wrap items-center gap-2 mb-1">
                     <h2 className="text-xl font-bold text-gray-900">{customer.name}</h2>
                     <span className="px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold uppercase rounded-full border border-green-100 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 bg-green-500 rounded-full" aria-hidden="true"></span>
@@ -135,7 +135,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-4 divide-x divide-gray-100 border-y border-gray-100" role="list">
+        <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-gray-100 border-y border-gray-100" role="list">
             <div className="p-4" role="listitem">
                 <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">TICKETS</p>
                 <p className="text-lg font-semibold text-gray-900">{customer.totalTickets}</p>
@@ -160,7 +160,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
         <div className="px-6 py-6 border-b border-gray-200">
             <h3 className="text-sm font-semibold text-gray-900 mb-4">Customer Details</h3>
             
-            <dl className="grid grid-cols-2 gap-y-4 gap-x-8 text-sm">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm">
                 <div className="flex justify-between">
                     <dt className="text-gray-500">Source</dt>
                     <dd className="text-gray-900 font-medium">{customer.source}</dd>
@@ -203,7 +203,7 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                       </button>
                     </dd>
                 </div>
-                <div className="flex flex-col gap-2 col-span-2 mt-2">
+                <div className="flex flex-col gap-2 sm:col-span-2 mt-2">
                     <dt className="text-gray-500">Description</dt>
                     <dd>
                       {isEditingDesc ? (
@@ -331,6 +331,15 @@ const CustomerPreview: React.FC<CustomerPreviewProps> = ({
                 </div>
              )}
         </section>
+      </div>
+
+      <div className="sm:hidden px-6 py-4 border-t border-gray-200 bg-gray-50 text-center">
+         <button 
+          onClick={() => navigate(`/customer/${customer.id}`)}
+          className="w-full px-4 py-2 text-sm font-medium border border-gray-300 rounded hover:bg-gray-100 text-gray-700"
+         >
+            View Full Profile
+         </button>
       </div>
     </div>
   );

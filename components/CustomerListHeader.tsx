@@ -37,13 +37,13 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
   onToggleColumn
 }) => {
   return (
-    <div className="px-8 py-5 border-b border-gray-200 bg-white">
-      <div className="flex items-center justify-between mb-6">
+    <div className="px-4 md:px-8 py-5 border-b border-gray-200 bg-white">
+      <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Customer</h1>
           <p className="text-sm text-gray-500">{totalCount} Customer</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
             {selectedCount > 0 && (
               <button 
                 onClick={onBulkEdit}
@@ -72,7 +72,7 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
             <div className="flex items-center bg-green-500 text-white rounded-md overflow-hidden shadow-sm">
                 <button 
                   onClick={onAddCustomer}
-                  className="px-4 py-2 text-sm font-medium hover:bg-green-600 transition-colors"
+                  className="px-4 py-2 text-sm font-medium hover:bg-green-600 transition-colors whitespace-nowrap"
                 >
                     Add customer
                 </button>
@@ -94,10 +94,10 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-6 flex-1">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-4 lg:gap-6 flex-1">
           {/* Search */}
-          <div className="relative w-64">
+          <div className="relative w-full md:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
             <input 
               type="text" 
@@ -109,14 +109,14 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
           </div>
 
           {/* Filters */}
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-4 lg:gap-6">
              <FilterDropdown label="Organization" value={filters.organization} options={organizations} onChange={(val) => onFilterChange('organization', val)} />
              <FilterDropdown label="All Source" value={filters.source} options={sources} onChange={(val) => onFilterChange('source', val)} />
              <FilterDropdown label="Tag" value={filters.tag} options={["Slow response", "Fast Response", "No response", "New"]} onChange={(val) => onFilterChange('tag', val)} />
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 self-end lg:self-auto">
              <ColumnManager visibleColumns={visibleColumns} onToggleColumn={onToggleColumn} />
              
              <div className="flex items-center bg-gray-100 rounded-md p-1 border border-gray-200">
@@ -124,13 +124,13 @@ const CustomerListHeader: React.FC<CustomerListHeaderProps> = ({
                   onClick={() => onViewChange('Customer List')}
                   className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Customer List' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
                 >
-                    Customer List
+                    List
                 </button>
                 <button 
                   onClick={() => onViewChange('Organization')}
                   className={`px-3 py-1 text-xs font-medium rounded-sm transition-all ${activeView === 'Organization' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
                 >
-                    Organization
+                    Org
                 </button>
              </div>
         </div>

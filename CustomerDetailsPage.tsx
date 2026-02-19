@@ -46,7 +46,7 @@ const CustomerDetailsPage: React.FC = () => {
   return (
     <>
       {/* Top Navigation */}
-      <header className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
+      <header className="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button 
             onClick={() => navigate('/')}
@@ -54,7 +54,7 @@ const CustomerDetailsPage: React.FC = () => {
           >
             <ArrowLeft size={20} />
           </button>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+          <div className="flex items-center gap-2 text-sm text-gray-500 hidden sm:flex">
             <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate('/')}>Customer</span>
             <span>/</span>
             <span className="text-gray-900 font-medium">{customer.name}</span>
@@ -63,7 +63,7 @@ const CustomerDetailsPage: React.FC = () => {
         <div className="flex items-center gap-3">
             <button className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-2">
               <Edit2 size={16} />
-              Edit Profile
+              <span className="hidden sm:inline">Edit Profile</span>
             </button>
             <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg">
               <MoreHorizontal size={20} />
@@ -71,7 +71,7 @@ const CustomerDetailsPage: React.FC = () => {
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="flex-1 overflow-y-auto p-4 md:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           
           {/* Left Column: Profile Card */}
@@ -100,7 +100,7 @@ const CustomerDetailsPage: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-gray-500 text-xs uppercase font-bold tracking-wider">Email</p>
-                    <a href={`mailto:${customer.email}`} className="text-indigo-600 hover:underline">{customer.email}</a>
+                    <a href={`mailto:${customer.email}`} className="text-indigo-600 hover:underline break-all">{customer.email}</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
@@ -159,7 +159,7 @@ const CustomerDetailsPage: React.FC = () => {
           {/* Right Column: Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Stats Bar */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
                   <div className="flex items-center gap-2 mb-2">
                       <Ticket size={16} className="text-indigo-500" />
@@ -185,12 +185,12 @@ const CustomerDetailsPage: React.FC = () => {
 
             {/* Tabs */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
-                <div className="flex border-b border-gray-200">
+                <div className="flex border-b border-gray-200 overflow-x-auto">
                   {['overview', 'tickets', 'activity'].map((tab) => (
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab as any)}
-                      className={`flex-1 py-4 text-sm font-medium capitalize transition-colors relative
+                      className={`flex-1 py-4 px-4 text-sm font-medium capitalize transition-colors relative whitespace-nowrap
                         ${activeTab === tab ? 'text-indigo-600' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'}
                       `}
                     >

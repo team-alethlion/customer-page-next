@@ -41,11 +41,11 @@ const BulkEditModal: React.FC<BulkEditModalProps> = ({ isOpen, onClose, onSave, 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div 
-        className="fixed inset-0 bg-gray-900 bg-opacity-30 backdrop-blur-sm transition-opacity" 
+        className="fixed inset-0 bg-gray-900/50 bg-opacity-30 backdrop-blur-sm transition-opacity" 
         onClick={onClose}
       />
       
-      <div className="relative w-[500px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 animate-slide-in-right">
+      <div className="relative w-full md:w-[500px] bg-white h-full shadow-2xl flex flex-col border-l border-gray-200 animate-slide-in-right">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
           <div>
             <h2 className="font-semibold text-gray-900">Bulk Edit Customers</h2>

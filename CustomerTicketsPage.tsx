@@ -75,7 +75,7 @@ const CustomerTicketsPage: React.FC = () => {
   return (
     <div className="flex flex-col h-full bg-gray-50 relative">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <header className="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-10">
         <div className="flex items-center gap-4">
           <button 
             onClick={() => navigate(`/customer/${customer.id}`)}
@@ -85,7 +85,7 @@ const CustomerTicketsPage: React.FC = () => {
           </button>
           <div className="flex flex-col">
             <h1 className="text-xl font-bold text-gray-900">Tickets</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="flex items-center gap-2 text-sm text-gray-500 hidden sm:flex">
                 <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate('/')}>Customer</span>
                 <span>/</span>
                 <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate(`/customer/${customer.id}`)}>{customer.name}</span>
@@ -99,12 +99,12 @@ const CustomerTicketsPage: React.FC = () => {
           className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2 shadow-sm"
         >
           <Plus size={16} />
-          Create Ticket
+          <span className="hidden sm:inline">Create Ticket</span>
         </button>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 p-8 overflow-y-auto">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
         <div className="max-w-6xl mx-auto space-y-6">
           <TicketStats tickets={customer.tickets} totalTickets={customer.totalTickets} />
           <TicketList 
@@ -122,7 +122,12 @@ const CustomerTicketsPage: React.FC = () => {
 
       {/* Ticket Management Sidebar */}
       {selectedTicket && (
-        <div className="absolute inset-y-0 right-0 z-20 shadow-xl animate-slide-in-right">
+        <div className="fixed inset-0 z-50 md:absolute md:inset-y-0 md:right-0 md:left-auto md:z-20 md:w-auto shadow-xl animate-slide-in-right">
+          {/* Backdrop for mobile */}
+          <div 
+             className="fixed inset-0 bg-gray-900/50 md:hidden z-[-1] backdrop-blur-sm"
+             onClick={() => setSelectedTicket(null)}
+          />
           <TicketPreview 
             ticket={selectedTicket}
             customer={customer}

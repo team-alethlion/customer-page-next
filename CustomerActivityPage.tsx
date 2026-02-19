@@ -86,7 +86,7 @@ const CustomerActivityPage: React.FC = () => {
   return (
     <div className="flex flex-col h-full bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <header className="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-10">
         <div className="flex items-center gap-4">
           <button 
             onClick={() => navigate(`/customer/${customer.id}`)}
@@ -96,7 +96,7 @@ const CustomerActivityPage: React.FC = () => {
           </button>
           <div className="flex flex-col">
             <h1 className="text-xl font-bold text-gray-900">Activity History</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="flex items-center gap-2 text-sm text-gray-500 hidden sm:flex">
                 <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate('/')}>Customer</span>
                 <span>/</span>
                 <span className="cursor-pointer hover:text-gray-900" onClick={() => navigate(`/customer/${customer.id}`)}>{customer.name}</span>
@@ -108,13 +108,13 @@ const CustomerActivityPage: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 p-8 overflow-y-auto">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
         <div className="max-w-4xl mx-auto space-y-6">
           
           {/* Filters */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-             <div className="flex items-center justify-between gap-4">
-                <div className="relative flex-1">
+             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div className="relative w-full md:flex-1">
                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                    <input 
                       type="text" 
@@ -124,14 +124,16 @@ const CustomerActivityPage: React.FC = () => {
                       onChange={(e) => setSearch(e.target.value)}
                    />
                 </div>
-                <div className="flex items-center gap-2">
-                   <div className="relative group">
-                       <button className="flex items-center gap-2 px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-                           <Filter size={16} />
-                           <span>Type: {typeFilter === 'All' ? 'All Activities' : getTypeLabel(typeFilter)}</span>
+                <div className="flex items-center gap-2 w-full md:w-auto">
+                   <div className="relative group w-full md:w-auto">
+                       <button className="flex items-center justify-between md:justify-start w-full md:w-auto gap-2 px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+                           <div className="flex items-center gap-2">
+                               <Filter size={16} />
+                               <span>Type: {typeFilter === 'All' ? 'All Activities' : getTypeLabel(typeFilter)}</span>
+                           </div>
                            <ChevronDown size={14} />
                        </button>
-                       <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden group-hover:block z-20">
+                       <div className="absolute right-0 top-full mt-1 w-full md:w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden group-hover:block z-20">
                           {['All', 'added_contact', 'call', 'email', 'created_by', 'ticket_update'].map(type => (
                               <button 
                                 key={type}
@@ -148,7 +150,7 @@ const CustomerActivityPage: React.FC = () => {
           </div>
 
           {/* Timeline */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 min-h-[400px]">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:p-8 min-h-[400px]">
              {filteredActivities.length > 0 ? (
                 <div className="relative border-l-2 border-gray-100 ml-4 space-y-10">
                    {filteredActivities.map((activity, index) => (
@@ -169,7 +171,7 @@ const CustomerActivityPage: React.FC = () => {
                                   </span>
                                </div>
                             </div>
-                            <div className="flex items-center gap-1.5 text-sm text-gray-400 whitespace-nowrap bg-gray-50 px-2 py-1 rounded">
+                            <div className="flex items-center gap-1.5 text-sm text-gray-400 whitespace-nowrap bg-gray-50 px-2 py-1 rounded w-fit">
                                <Calendar size={14} />
                                {activity.timestamp}
                             </div>

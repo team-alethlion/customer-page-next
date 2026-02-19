@@ -258,7 +258,12 @@ const Dashboard: React.FC = () => {
       )}
       
       {selectedCustomer && (
-          <div className="absolute inset-y-0 right-0 z-20 shadow-xl animate-slide-in-right">
+          <div className="fixed inset-0 z-50 md:absolute md:inset-y-0 md:right-0 md:left-auto md:z-20 md:w-auto shadow-xl animate-slide-in-right">
+             {/* Backdrop for mobile */}
+             <div 
+               className="fixed inset-0 bg-gray-900/50 md:hidden z-[-1] backdrop-blur-sm"
+               onClick={handleClosePreview}
+             />
             <CustomerPreview 
               customer={selectedCustomer} 
               onClose={handleClosePreview}
